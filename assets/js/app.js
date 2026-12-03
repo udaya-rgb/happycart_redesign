@@ -603,6 +603,25 @@ function renderAllMarketplaceSections() {
     `;
   }
 
+  // Featured Brands Banner Collection
+  const brandBannerGrid = document.getElementById('brandBannerGrid');
+  if (brandBannerGrid) {
+    brandBannerGrid.innerHTML = BRAND_BANNER_OFFERS.map((b) => `
+      <button class="brand-banner-card brand-banner-${b.theme}" type="button"
+        onclick="setDealFilter('${b.filter}'); scrollToSection('deals'); showToast('Opening ${b.name} offers — ${b.offer}');"
+        aria-label="Shop ${b.name} ${b.title} — ${b.offer}">
+        <span class="brand-banner-copy">
+          <span class="brand-banner-logo"><img src="${b.logo}" alt="${b.name} logo" loading="lazy" /></span>
+          <span class="brand-banner-title">${b.title}</span>
+          <span class="brand-banner-blurb">${b.blurb}</span>
+          <span class="brand-banner-offer">${b.offer}</span>
+        </span>
+        <span class="brand-banner-media" aria-hidden="true"><img src="${b.image}" alt="" loading="lazy" /></span>
+        <span class="brand-banner-arrow" aria-hidden="true">→</span>
+      </button>
+    `).join('');
+  }
+
   // Sports & Healthcare
   document.getElementById('sportsCollectionGrid').innerHTML = SPORTS_COLLECTIONS.map(c => `
     <div class="collection-card" onclick="showToast('Exploring ${c.name} (${c.offer})')">

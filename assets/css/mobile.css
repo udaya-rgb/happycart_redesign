@@ -1912,3 +1912,152 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   SPOTLIGHT BANNERS & FEATURED BRANDS BANNER COLLECTION
+   ========================================================================== */
+@media (max-width: 768px) {
+  .spotlight-banner-section,
+  .brand-banner-section {
+    padding: 8px 0 24px;
+  }
+
+  .spotlight-banner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    min-height: 0;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .spotlight-copy {
+    max-width: none;
+  }
+
+  .spotlight-eyebrow {
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    font-size: 0.62rem;
+  }
+
+  .spotlight-title {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  .spotlight-sub {
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+  }
+
+  .spotlight-chip {
+    padding: 6px 9px;
+    font-size: 0.68rem;
+  }
+
+  .spotlight-art {
+    min-height: 190px;
+  }
+
+  .spotlight-collage-1 {
+    width: 44%;
+    top: 0;
+    right: 2%;
+    transform: rotate(4deg);
+  }
+
+  .spotlight-collage-2 {
+    width: 38%;
+    top: 8%;
+    left: 0;
+    transform: rotate(-5deg);
+  }
+
+  .spotlight-collage-3,
+  .spotlight-collage-4 {
+    display: none;
+  }
+
+  .spotlight-logos {
+    right: auto;
+    bottom: 0;
+    left: 0;
+  }
+
+  .spotlight-logo {
+    width: 36px;
+    height: 24px;
+    padding: 3px 5px;
+  }
+
+  .brand-banner-collection {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+
+  .brand-banner-header {
+    margin-bottom: 12px;
+  }
+
+  .brand-banner-title-group {
+    gap: 8px;
+  }
+
+  .brand-banner-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .brand-banner-card {
+    min-height: 132px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .brand-banner-copy {
+    max-width: 60%;
+    gap: 4px;
+  }
+
+  .brand-banner-media {
+    width: 46%;
+  }
+
+  .brand-banner-title {
+    font-size: 0.98rem;
+  }
+
+  .brand-banner-offer {
+    padding: 3px 8px;
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-banner-copy {
+    max-width: 64%;
+  }
+
+  .brand-banner-media {
+    width: 44%;
+  }
+
+  .brand-banner-title {
+    font-size: 0.92rem;
+  }
+
+  .brand-banner-blurb {
+    font-size: 0.66rem;
+  }
+
+  .spotlight-art {
+    min-height: 168px;
+  }
+
+  .spotlight-collage-1 {
+    width: 48%;
+  }
+
+  .spotlight-collage-2 {
+    width: 40%;
+  }
+}

@@ -285,6 +285,49 @@ const FEATURED_BRANDS = [
   { name: 'Logitech', mono: 'LG', logo: 'assets/images/brands/logitech.png', offer: 'Up to 35% Off' }
 ];
 
+const BRAND_BANNER_OFFERS = [
+  {
+    name: 'Apple',
+    logo: 'assets/images/brands/apple.svg',
+    title: 'MacBook Pro M4',
+    blurb: 'Mind-blowing speed',
+    offer: 'Up to ₹15,000 Off',
+    image: 'assets/images/hero/hero-macbook.jpg',
+    theme: 'apple',
+    filter: 'Computing'
+  },
+  {
+    name: 'Sony',
+    logo: 'assets/images/brands/sony.png',
+    title: 'Studio ANC Audio',
+    blurb: 'Silence the world',
+    offer: 'Up to 35% Off',
+    image: 'assets/images/hero/hero-headphones.jpg',
+    theme: 'sony',
+    filter: 'Audio & Wearables'
+  },
+  {
+    name: 'JBL',
+    logo: 'assets/images/brands/jbl.svg',
+    title: 'Portable Party Sound',
+    blurb: 'Deep bass, all day',
+    offer: 'Min. 45% Off',
+    image: 'assets/images/products/portable-speaker-20w.jpg',
+    theme: 'jbl',
+    filter: 'Audio & Wearables'
+  },
+  {
+    name: 'Havells',
+    logo: 'assets/images/brands/havells.svg',
+    title: 'Smart Home Essentials',
+    blurb: 'Cleaner, smarter living',
+    offer: 'Up to 40% Off',
+    image: 'assets/images/products/air-purifier-hepa.jpg',
+    theme: 'havells',
+    filter: 'Home & Kitchen'
+  }
+];
+
 const DISCOVERY_QUADS = [
   {
     title: 'More Items to Consider',

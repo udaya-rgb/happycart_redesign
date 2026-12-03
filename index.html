@@ -933,6 +933,22 @@
     </section>
 
     <!-- ========================================================================
+         7C2. FEATURED BRANDS BANNER COLLECTION
+         ======================================================================== -->
+    <section class="brand-banner-section" id="brandBannerShowcase" aria-labelledby="brandBannerHeading">
+      <div class="brand-banner-collection">
+        <div class="brand-banner-header">
+          <div class="brand-banner-title-group">
+            <h2 class="section-title" id="brandBannerHeading">Featured Brands</h2>
+            <span class="section-subtitle-badge">Official store offers</span>
+          </div>
+          <button class="view-all-link" type="button" onclick="scrollToSection('featuredBrands')">View All →</button>
+        </div>
+        <div class="brand-banner-grid" id="brandBannerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
          7D. SPORTS, HEALTHCARE & FITNESS ESSENTIALS
          ======================================================================== -->
     <section class="market-section" id="sportsHealth" aria-labelledby="sportsHeading">
@@ -944,6 +960,40 @@
         <a href="#sportsHealth" class="view-all-link" onclick="showToast('Exploring Sports & Fitness Essentials!')">View All →</a>
       </div>
       <div class="collection-grid" id="sportsCollectionGrid"></div>
+    </section>
+
+    <!-- ========================================================================
+         7D2. SPOTLIGHT BANNER — BIG TECH & AUDIO FEST
+         ======================================================================== -->
+    <section class="spotlight-banner-section" id="techAudioFest" aria-labelledby="techAudioFestHeading">
+      <div class="spotlight-banner spotlight-tech">
+        <div class="spotlight-copy">
+          <span class="spotlight-eyebrow">Limited Time · Brand Days</span>
+          <h2 class="spotlight-title" id="techAudioFestHeading">Big Tech &amp; Audio Fest</h2>
+          <p class="spotlight-sub">Up to 70% off on headphones, laptops, wearables &amp; more.</p>
+          <div class="spotlight-actions">
+            <button class="btn-hero-primary spotlight-cta" type="button" onclick="setDealFilter('Audio &amp; Wearables'); scrollToSection('deals')">
+              Shop Tech Deals
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <span class="spotlight-chip">Extra <strong>10%</strong> bank discount</span>
+          </div>
+        </div>
+        <div class="spotlight-art" aria-hidden="true">
+          <div class="spotlight-collage">
+            <span class="spotlight-collage-item spotlight-collage-1"><img src="assets/images/hero/hero-headphones.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-2"><img src="assets/images/hero/hero-macbook.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-3"><img src="assets/images/products/gaming-headset.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-4"><img src="assets/images/products/portable-speaker-20w.jpg" alt="" loading="lazy" /></span>
+          </div>
+          <div class="spotlight-logos">
+            <span class="spotlight-logo"><img src="assets/images/brands/apple.svg" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/sony.png" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/jbl.svg" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/samsung.png" alt="" loading="lazy" /></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================================
@@ -1011,6 +1061,40 @@
           <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your email address..." required />
           <button type="submit" class="newsletter-submit">Claim ₹100</button>
         </form>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7I2. SPOTLIGHT BANNER — FINAL HOURS MEGA SALE
+         ======================================================================== -->
+    <section class="spotlight-banner-section" id="finalHoursSale" aria-labelledby="finalHoursHeading">
+      <div class="spotlight-banner spotlight-final">
+        <div class="spotlight-copy">
+          <span class="spotlight-eyebrow">Final Hours</span>
+          <h2 class="spotlight-title" id="finalHoursHeading">The Big Season Sale Ends Today</h2>
+          <p class="spotlight-sub">Up to 70% off across tech, home &amp; fashion. Last chance to grab your favourites.</p>
+          <div class="spotlight-actions">
+            <button class="btn-hero-primary spotlight-cta" type="button" onclick="scrollToSection('deals')">
+              Shop the Sale
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <span class="spotlight-chip">Code <strong>FIRST100</strong> · Extra ₹100 off</span>
+          </div>
+        </div>
+        <div class="spotlight-art" aria-hidden="true">
+          <div class="spotlight-collage">
+            <span class="spotlight-collage-item spotlight-collage-1"><img src="assets/images/hero/hero-iphone.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-2"><img src="assets/images/hero/hero-kitchen.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-3"><img src="assets/images/hero/hero-headphones.jpg" alt="" loading="lazy" /></span>
+            <span class="spotlight-collage-item spotlight-collage-4"><img src="assets/images/bento/bento-fashion.jpg" alt="" loading="lazy" /></span>
+          </div>
+          <div class="spotlight-logos">
+            <span class="spotlight-logo"><img src="assets/images/brands/apple.svg" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/sony.png" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/puma.svg" alt="" loading="lazy" /></span>
+            <span class="spotlight-logo"><img src="assets/images/brands/jbl.svg" alt="" loading="lazy" /></span>
+          </div>
+        </div>
       </div>
     </section>
 
