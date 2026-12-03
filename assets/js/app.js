@@ -10,8 +10,7 @@ const state = {
   history: JSON.parse(localStorage.getItem('happycart_history') || '["earbuds-anc","smartwatch-bt","laptop-14-i5","mirrorless-camera","gan-charger-65w","air-fryer-45l"]'),
   appliedCoupon: null,
   activeFilter: 'all',
-  searchQuery: '',
-  currentSlide: 0
+  searchQuery: ''
 };
 
 function saveState() {
@@ -51,61 +50,378 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 // =========================================================================
-// E. HERO CAROUSEL & 3D PERSPECTIVE HOVER TILT
+// E. HERO DEAL MOSAIC — three independent auto-advancing carousels
 // =========================================================================
-const heroTrack = document.getElementById('heroTrack');
-const heroDots = document.querySelectorAll('.carousel-dot');
-const totalSlides = 4;
-let carouselTimer;
+const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const heroCarouselRoots = Array.from(document.querySelectorAll('.hero-carousel'));
+const heroAutoplayToggle = document.getElementById('heroAutoplayToggle');
+const heroCarousels = [];
+let heroUserPaused = false;
 
-function goToSlide(index) {
-  state.currentSlide = (index + totalSlides) % totalSlides;
-  heroTrack.style.transform = `translateX(-${state.currentSlide * 100}%)`;
-  heroDots.forEach((dot, idx) => {
-    dot.classList.toggle('active', idx === state.currentSlide);
-  });
+function createHeroCarousel(root, initialDelay = 0) {
+  if (!root) return null;
+
+  const track = root.querySelector('.hero-track');
+  if (!track) return null;
+
+  const originals = Array.from(track.children);
+  const totalOriginal = originals.length;
+  if (totalOriginal < 2) return null;
+
+  const interval = Number(root.dataset.interval) || 5000;
+
+  let clones = [];
+  let index = 0;
+  let step = 0;
+  let visible = 1;
+  let timer = null;
+  let resizeTimer = null;
+  let hoverPaused = false;
+  let focusPaused = false;
+  let dragging = false;
+  let userPaused = false;
+  let pointerStartX = 0;
+  let pointerStartY = 0;
+  let pointerDelta = 0;
+  let pointerActive = false;
+  let pointerMoved = false;
+  let startTransform = 0;
+  let suppressClick = false;
+
+  function getGap() {
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap);
+    return Number.isFinite(gap) ? gap : 0;
+  }
+
+  function measure() {
+    const firstRect = originals[0].getBoundingClientRect();
+    const gap = getGap();
+    step = firstRect.width + gap;
+    if (!step) return;
+    const width = root.clientWidth;
+    visible = Math.max(1, Math.min(totalOriginal, Math.round((width + gap) / step)));
+  }
+
+  function removeClones() {
+    clones.forEach((clone) => clone.remove());
+    clones = [];
+  }
+
+  function addClones() {
+    removeClones();
+    const count = Math.min(visible, totalOriginal);
+    for (let i = 0; i < count; i += 1) {
+      const clone = originals[i].cloneNode(true);
+      clone.classList.add('hero-clone');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('inert', '');
+      track.appendChild(clone);
+      clones.push(clone);
+    }
+  }
+
+  function setTransition(enabled) {
+    track.style.transition = enabled && !heroReducedMotion.matches ? '' : 'none';
+  }
+
+  function setTransform(value, withTransition) {
+    setTransition(withTransition);
+    track.style.transform = `translate3d(${value}px, 0, 0)`;
+  }
+
+  function applyIndex(withTransition = true) {
+    setTransform(-index * step, withTransition);
+  }
+
+  function resetToStart() {
+    index = 0;
+    setTransform(0, false);
+    // Force a reflow so the next transition starts from the reset position.
+    void track.offsetWidth;
+    setTransition(true);
+  }
+
+  function shouldPause() {
+    return (
+      userPaused ||
+      hoverPaused ||
+      focusPaused ||
+      dragging ||
+      document.hidden ||
+      heroReducedMotion.matches
+    );
+  }
+
+  function stopTimer() {
+    if (timer !== null) {
+      clearInterval(timer);
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+
+  function startTimer(delay = 0) {
+    stopTimer();
+    if (shouldPause()) return;
+
+    if (delay > 0) {
+      timer = setTimeout(() => {
+        timer = null;
+        if (!shouldPause()) {
+          timer = setInterval(next, interval);
+        }
+      }, delay);
+    } else {
+      timer = setInterval(next, interval);
+    }
+  }
+
+  function syncTimer(delay = 0) {
+    if (shouldPause()) {
+      stopTimer();
+    } else {
+      startTimer(delay);
+    }
+  }
+
+  function afterAdvance() {
+    if (index >= totalOriginal && heroReducedMotion.matches) {
+      resetToStart();
+    }
+  }
+
+  function next() {
+    if (shouldPause()) return;
+    index += 1;
+    applyIndex(true);
+    afterAdvance();
+  }
+
+  function onTransitionEnd(event) {
+    if (event.target !== track || event.propertyName !== 'transform') return;
+    if (index >= totalOriginal) resetToStart();
+  }
+
+  function onPointerDown(event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+    pointerActive = true;
+    pointerMoved = false;
+    pointerDelta = 0;
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+
+    // Settle any in-flight transition before dragging.
+    setTransition(false);
+    track.style.transform = `translate3d(${-index * step}px, 0, 0)`;
+    void track.offsetWidth;
+    startTransform = -index * step;
+
+    dragging = true;
+    syncTimer();
+
+    if (root.setPointerCapture) {
+      try {
+        root.setPointerCapture(event.pointerId);
+      } catch (err) {
+        // Ignore capture failures.
+      }
+    }
+  }
+
+  function onPointerMove(event) {
+    if (!pointerActive) return;
+
+    const dx = event.clientX - pointerStartX;
+    const dy = event.clientY - pointerStartY;
+
+    if (!pointerMoved) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+
+      if (Math.abs(dy) > Math.abs(dx)) {
+        pointerActive = false;
+        dragging = false;
+        setTransition(true);
+        applyIndex(false);
+        syncTimer();
+        return;
+      }
+
+      pointerMoved = true;
+    }
+
+    pointerDelta = dx;
+    track.style.transition = 'none';
+    track.style.transform = `translate3d(${startTransform + dx}px, 0, 0)`;
+    event.preventDefault();
+  }
+
+  function endPointer(event) {
+    if (!pointerActive) return;
+
+    pointerActive = false;
+    dragging = false;
+
+    if (root.releasePointerCapture) {
+      try {
+        root.releasePointerCapture(event.pointerId);
+      } catch (err) {
+        // Ignore release failures.
+      }
+    }
+
+    if (pointerMoved) {
+      suppressClick = true;
+      setTimeout(() => {
+        suppressClick = false;
+      }, 400);
+
+      // A drag can focus a tile; drop that focus so autoplay can resume.
+      if (document.activeElement && root.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+
+      const threshold = Math.max(40, step * 0.2);
+      if (pointerDelta <= -threshold) {
+        index = Math.min(index + 1, totalOriginal);
+      } else if (pointerDelta >= threshold && index > 0) {
+        index -= 1;
+      }
+
+      applyIndex(true);
+      afterAdvance();
+    } else {
+      setTransition(true);
+      applyIndex(false);
+    }
+
+    syncTimer();
+  }
+
+  function onClickCapture(event) {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  function onPointerEnter(event) {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    hoverPaused = true;
+    syncTimer();
+  }
+
+  function onPointerLeave(event) {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    hoverPaused = false;
+    syncTimer();
+  }
+
+  function onFocusIn() {
+    focusPaused = true;
+    syncTimer();
+  }
+
+  function onFocusOut(event) {
+    if (!root.contains(event.relatedTarget)) {
+      focusPaused = false;
+      syncTimer();
+    }
+  }
+
+  function onVisibilityChange() {
+    syncTimer();
+  }
+
+  function onReducedMotionChange() {
+    if (heroReducedMotion.matches) resetToStart();
+    syncTimer();
+  }
+
+  function onResize() {
+    if (!root.clientWidth) return;
+
+    const previousStep = step;
+    const previousVisible = visible;
+    measure();
+
+    if (!step) return;
+    if (step !== previousStep || visible !== previousVisible) {
+      addClones();
+      resetToStart();
+      syncTimer();
+    }
+  }
+
+  function requestResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 140);
+  }
+
+  function setUserPaused(value) {
+    if (userPaused === value) return;
+    userPaused = value;
+    syncTimer();
+  }
+
+  function destroy() {
+    stopTimer();
+    clearTimeout(resizeTimer);
+    removeClones();
+  }
+
+  measure();
+  if (!step) return null;
+
+  addClones();
+  resetToStart();
+  syncTimer(initialDelay);
+
+  track.addEventListener('transitionend', onTransitionEnd);
+  root.addEventListener('pointerdown', onPointerDown);
+  root.addEventListener('pointermove', onPointerMove, { passive: false });
+  root.addEventListener('pointerup', endPointer);
+  root.addEventListener('pointercancel', endPointer);
+  root.addEventListener('click', onClickCapture, true);
+  root.addEventListener('pointerenter', onPointerEnter);
+  root.addEventListener('pointerleave', onPointerLeave);
+  root.addEventListener('focusin', onFocusIn);
+  root.addEventListener('focusout', onFocusOut);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('resize', requestResize);
+
+  if (heroReducedMotion.addEventListener) {
+    heroReducedMotion.addEventListener('change', onReducedMotionChange);
+  }
+
+  return { root, track, setUserPaused, destroy };
 }
 
-function startAutoPlay() {
-  clearInterval(carouselTimer);
-  carouselTimer = setInterval(() => goToSlide(state.currentSlide + 1), 6500);
-}
-
-document.getElementById('heroPrev').addEventListener('click', () => {
-  goToSlide(state.currentSlide - 1);
-  startAutoPlay();
+heroCarouselRoots.forEach((root) => {
+  const initialDelay = root.classList.contains('hero-row-bottom-carousel') ? 1200 : 0;
+  const carousel = createHeroCarousel(root, initialDelay);
+  if (carousel) heroCarousels.push(carousel);
 });
 
-document.getElementById('heroNext').addEventListener('click', () => {
-  goToSlide(state.currentSlide + 1);
-  startAutoPlay();
-});
+if (heroAutoplayToggle && heroCarousels.length > 0) {
+  const setHeroAutoplayPaused = (paused) => {
+    heroUserPaused = paused;
+    heroAutoplayToggle.classList.toggle('is-paused', paused);
+    heroAutoplayToggle.setAttribute('aria-pressed', String(paused));
+    heroAutoplayToggle.setAttribute(
+      'aria-label',
+      paused ? 'Resume featured offers autoplay' : 'Pause featured offers autoplay'
+    );
+    heroCarousels.forEach((carousel) => carousel.setUserPaused(paused));
+  };
 
-heroDots.forEach(dot => {
-  dot.addEventListener('click', () => {
-    goToSlide(Number(dot.dataset.slide));
-    startAutoPlay();
+  heroAutoplayToggle.addEventListener('click', () => {
+    setHeroAutoplayPaused(!heroUserPaused);
   });
-});
 
-// Subtle 3D tilt on active slide visual
-const heroCarousel = document.getElementById('heroCarousel');
-heroCarousel.addEventListener('mousemove', (e) => {
-  const rect = heroCarousel.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width - 0.5;
-  const y = (e.clientY - rect.top) / rect.height - 0.5;
-  const activeVisual = heroTrack.children[state.currentSlide]?.querySelector('.hero-visual');
-  if (activeVisual) {
-    activeVisual.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateZ(12px)`;
-  }
-});
-
-heroCarousel.addEventListener('mouseleave', () => {
-  const activeVisual = heroTrack.children[state.currentSlide]?.querySelector('.hero-visual');
-  if (activeVisual) {
-    activeVisual.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0)';
-  }
-});
+  setHeroAutoplayPaused(false);
+}
 
 // =========================================================================
 // F. RENDER CATEGORY STRIP & PRODUCT CARDS
@@ -1213,7 +1529,6 @@ window.addEventListener('DOMContentLoaded', () => {
   renderAllMarketplaceSections();
   syncBadges();
   renderCartDrawer();
-  startAutoPlay();
   startDealTimer();
 });
   

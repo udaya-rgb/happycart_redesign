@@ -13,7 +13,6 @@
   const wishlistBadge = document.getElementById('wishlistBadge');
   const mobileCartBadge = document.getElementById('mobileCartBadge');
   const mobileWishlistBadge = document.getElementById('mobileWishlistBadge');
-  const heroCarousel = document.getElementById('heroCarousel');
   const categoriesScreen = document.getElementById('mobileCategoriesScreen');
   const categoryRail = document.getElementById('mcatRail');
   const categoryPanel = document.getElementById('mcatPanel');
@@ -330,44 +329,6 @@
     mobileMedia.addEventListener('change', handleViewportChange);
   } else if (mobileMedia.addListener) {
     mobileMedia.addListener(handleViewportChange);
-  }
-
-  // -----------------------------------------------------------------------
-  // Hero carousel: horizontal swipe (replaces arrows on phones)
-  // -----------------------------------------------------------------------
-  if (heroCarousel) {
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-
-    heroCarousel.addEventListener('touchstart', function (event) {
-      if (event.touches.length !== 1) return;
-      tracking = true;
-      startX = event.touches[0].clientX;
-      startY = event.touches[0].clientY;
-    }, { passive: true });
-
-    heroCarousel.addEventListener('touchcancel', function () {
-      tracking = false;
-    }, { passive: true });
-
-    heroCarousel.addEventListener('touchend', function (event) {
-      if (!tracking) return;
-      tracking = false;
-
-      const touch = event.changedTouches[0];
-      if (!touch || !isMobile()) return;
-
-      const deltaX = touch.clientX - startX;
-      const deltaY = touch.clientY - startY;
-
-      if (Math.abs(deltaX) < 40 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
-      if (typeof window.goToSlide !== 'function' || typeof window.startAutoPlay !== 'function') return;
-
-      const currentSlide = typeof state !== 'undefined' ? state.currentSlide : 0;
-      window.goToSlide(currentSlide + (deltaX < 0 ? 1 : -1));
-      window.startAutoPlay();
-    }, { passive: true });
   }
 
   // -----------------------------------------------------------------------

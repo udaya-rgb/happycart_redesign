@@ -416,153 +416,293 @@
   </div>
 
   <!-- ========================================================================
-       3. HERO CAROUSEL BANNER (iPhone 17 Pro + 3 Interactive Slides)
+  <!-- ========================================================================
+       3. HERO DEAL MOSAIC (Three independent auto-carousels)
        ======================================================================== -->
   <main class="container">
-    <section class="hero-section" aria-label="Featured Launches">
-      <div class="hero-carousel" id="heroCarousel">
-        <div class="hero-track" id="heroTrack">
-          <!-- Slide 1: Exact iPhone 17 Pro Signature Hero -->
-          <article class="hero-slide slide-iphone">
-            <div class="hero-arc hero-arc-1"></div>
-            <div class="hero-arc hero-arc-2"></div>
-
-            <div class="hero-content">
-              <span class="hero-badge">New Launch</span>
-              <h1 class="hero-title">iPhone 17 Pro</h1>
-              <p class="hero-subtitle">Performance beyond limits.</p>
-
-              <div class="hero-specs">
-                <div class="hero-spec-item">
-                  <div class="hero-spec-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                      <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                      <rect x="9" y="9" width="6" height="6"></rect>
-                      <line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line>
-                      <line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line>
-                      <line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line>
-                      <line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line>
-                    </svg>
-                  </div>
-                  <span>A19 Pro<br/>Chip</span>
+    <section class="hero-section" aria-label="Featured Offers">
+      <h1 class="sr-only">HappyCart featured offers and deals</h1>
+      <div class="hero-mosaic" id="heroMosaic">
+        <div class="hero-layout">
+          <!-- Feature carousel -->
+          <div class="hero-carousel hero-feature-carousel" data-interval="3500" role="region" aria-roledescription="carousel" aria-label="Featured launches">
+            <div class="hero-track">
+              <article class="hero-feature hero-feature-sale" role="group" aria-roledescription="slide" aria-label="HappyCart Mega Sale">
+                <div class="hero-feature-collage" aria-hidden="true">
+                  <span class="hero-collage-item hero-collage-1"><img src="assets/images/hero/hero-iphone.jpg" alt="" /></span>
+                  <span class="hero-collage-item hero-collage-2"><img src="assets/images/hero/hero-headphones.jpg" alt="" /></span>
+                  <span class="hero-collage-item hero-collage-3"><img src="assets/images/hero/hero-macbook.jpg" alt="" /></span>
+                  <span class="hero-collage-item hero-collage-4"><img src="assets/images/hero/hero-kitchen.jpg" alt="" /></span>
                 </div>
-
-                <div class="hero-spec-item">
-                  <div class="hero-spec-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                      <circle cx="12" cy="13" r="4"></circle>
-                    </svg>
+                <div class="hero-feature-copy">
+                  <span class="hero-eyebrow">HappyCart Mega Sale</span>
+                  <h2 class="hero-feature-title">The Big<br />Season Sale</h2>
+                  <p class="hero-feature-sub">Up to 70% off across tech, home &amp; fashion.</p>
+                  <div class="hero-feature-actions">
+                    <button class="btn-hero-primary" type="button" onclick="scrollToSection('deals')">
+                      Shop the Sale
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <span class="hero-coupon">Code <strong>FIRST100</strong></span>
                   </div>
-                  <span>Pro<br/>Camera</span>
                 </div>
+              </article>
 
-                <div class="hero-spec-item">
-                  <div class="hero-spec-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                      <rect x="6" y="4" width="12" height="18" rx="2"></rect>
-                      <line x1="10" y1="1" x2="14" y2="1"></line>
-                      <line x1="9" y1="10" x2="15" y2="10"></line>
-                      <line x1="9" y1="14" x2="15" y2="14"></line>
-                    </svg>
+              <article class="hero-feature hero-feature-launch" role="group" aria-roledescription="slide" aria-label="iPhone 17 Pro launch">
+                <div class="hero-launch-media" aria-hidden="true">
+                  <img src="assets/images/hero/hero-iphone.jpg" alt="" />
+                </div>
+                <div class="hero-feature-copy">
+                  <span class="hero-eyebrow">New Launch</span>
+                  <h2 class="hero-feature-title">iPhone 17 Pro</h2>
+                  <p class="hero-feature-sub">Performance beyond limits. Titanium build, pro camera system &amp; all-day battery.</p>
+                  <div class="hero-feature-actions">
+                    <button class="btn-hero-primary" type="button" onclick="addSpecialHeroItem('iphone17pro')">
+                      Shop Now
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <span class="hero-coupon">From <strong>₹1,34,900</strong></span>
                   </div>
-                  <span>All-day<br/>Battery</span>
                 </div>
-              </div>
+              </article>
 
-              <div class="hero-cta-group">
-                <button class="btn-hero-primary" onclick="addSpecialHeroItem('iphone17pro')">
-                  Shop Now
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-                <span class="hero-price-tag">Starting at ₹1,34,900 · No Cost EMI</span>
-              </div>
+              <article class="hero-feature hero-feature-macbook" role="group" aria-roledescription="slide" aria-label="MacBook Pro M4">
+                <div class="hero-launch-media" aria-hidden="true">
+                  <img src="assets/images/hero/hero-macbook.jpg" alt="" />
+                </div>
+                <div class="hero-feature-copy">
+                  <span class="hero-eyebrow">Creator Flagship</span>
+                  <h2 class="hero-feature-title">MacBook Pro M4</h2>
+                  <p class="hero-feature-sub">Mind-blowing speed. Liquid Retina XDR brilliance.</p>
+                  <div class="hero-feature-actions">
+                    <button class="btn-hero-primary" type="button" onclick="setDealFilter('Computing'); scrollToSection('deals')">
+                      Explore Laptops
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <span class="hero-coupon">Up to <strong>₹15,000</strong> bank discount</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="hero-feature hero-feature-home" role="group" aria-roledescription="slide" aria-label="Smart Living 2026">
+                <div class="hero-launch-media" aria-hidden="true">
+                  <img src="assets/images/hero/hero-kitchen.jpg" alt="" />
+                </div>
+                <div class="hero-feature-copy">
+                  <span class="hero-eyebrow">Home Upgrade Fest</span>
+                  <h2 class="hero-feature-title">Smart Living 2026</h2>
+                  <p class="hero-feature-sub">AI-powered appliances &amp; gourmet kitchen essentials.</p>
+                  <div class="hero-feature-actions">
+                    <button class="btn-hero-primary" type="button" onclick="setDealFilter('Home &amp; Kitchen'); scrollToSection('deals')">
+                      Explore Home
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <span class="hero-coupon">Flat <strong>50% Off</strong> combos</span>
+                  </div>
+                </div>
+              </article>
             </div>
+          </div>
 
-            <!-- Custom High-Resolution SVG Render of iPhone 17 Pro Titanium Blue -->
-            <div class="hero-visual"><img src="assets/images/hero/hero-iphone.jpg" alt="iPhone 17 Pro" /></div>
-          </article>
+          <!-- Top promos carousel -->
+          <div class="hero-carousel hero-row-top-carousel" data-interval="5000" role="region" aria-roledescription="carousel" aria-label="Top offers">
+            <div class="hero-track">
+              <button class="hero-tile tile-fitness" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('Fitness &amp; outdoors essentials from ₹299');" aria-label="Shop fitness and outdoors starting at 299 rupees">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Starting ₹299</span>
+                  <span class="hero-tile-title">Fitness &amp; Outdoors</span>
+                  <span class="hero-tile-cta">Explore <span aria-hidden="true">→</span></span>
+                </span>
+                <span class="hero-tile-art hero-tile-icons" aria-hidden="true">
+                  <img src="assets/images/categories/running-shoe.png" alt="" loading="lazy" />
+                  <img src="assets/images/categories/bicycle.png" alt="" loading="lazy" />
+                  <img src="assets/images/categories/sports-medal.png" alt="" loading="lazy" />
+                </span>
+              </button>
 
-          <!-- Slide 2: MacBook Pro M4 -->
-          <article class="hero-slide slide-macbook">
-            <div class="hero-arc hero-arc-1"></div>
-            <div class="hero-content">
-              <span class="hero-badge">Creator Flagship</span>
-              <h2 class="hero-title">MacBook Pro M4</h2>
-              <p class="hero-subtitle">Mind-blowing speed. Liquid Retina XDR brilliance.</p>
-              <div class="hero-specs">
-                <div class="hero-spec-item"><div class="hero-spec-icon">⚡</div><span>M4 Pro<br/>14-Core</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">🖥️</div><span>120Hz<br/>XDR Display</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">🔋</div><span>22-Hour<br/>Battery</span></div>
-              </div>
-              <div class="hero-cta-group">
-                <button class="btn-hero-primary" onclick="setDealFilter('Computing'); scrollToSection('deals')">
-                  Explore Laptops →
-                </button>
-                <span class="hero-price-tag">Up to ₹15,000 Instant Bank Discount</span>
-              </div>
+              <button class="hero-tile tile-audio hero-tile--photo" type="button" onclick="setDealFilter('Audio &amp; Wearables'); scrollToSection('deals'); showToast('Audio &amp; travel deals up to 35% off');" aria-label="Shop audio and travel deals up to 35 percent off">
+                <img class="hero-tile-photo" src="assets/images/hero/hero-headphones.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Up to 35% off*</span>
+                  <span class="hero-tile-title">Audio &amp; Travel</span>
+                  <span class="hero-tile-cta">Shop now <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-trending hero-tile--photo" type="button" onclick="setDealFilter('Computing'); scrollToSection('deals'); showToast('Trending tech with minimum 45% off');" aria-label="Shop trending tech with minimum 45 percent off">
+                <img class="hero-tile-photo" src="assets/images/bento/bento-electronics.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Min. 45% off*</span>
+                  <span class="hero-tile-title">Trending Tech</span>
+                  <span class="hero-tile-cta">Discover <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-dental hero-tile--panel" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('Dental care essentials from ₹299');" aria-label="Shop electric toothbrushes and dental care starting at 299 rupees">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Starting ₹299</span>
+                  <span class="hero-tile-title">Electric Toothbrush &amp; more</span>
+                  <span class="hero-tile-cta">Shop now <span aria-hidden="true">→</span></span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/electric-toothbrush.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-macbook hero-tile--photo" type="button" onclick="setDealFilter('Computing'); scrollToSection('deals'); showToast('MacBook Pro M4 creator deals');" aria-label="Shop MacBook Pro and computing deals">
+                <img class="hero-tile-photo" src="assets/images/hero/hero-macbook.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Creator flagship</span>
+                  <span class="hero-tile-title">MacBook Pro M4</span>
+                  <span class="hero-tile-cta">Explore <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-smarthome hero-tile--photo" type="button" onclick="setDealFilter('Home &amp; Kitchen'); scrollToSection('deals'); showToast('Smart home &amp; kitchen upgrades');" aria-label="Shop smart home and kitchen upgrades">
+                <img class="hero-tile-photo" src="assets/images/hero/hero-kitchen.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Home upgrade fest</span>
+                  <span class="hero-tile-title">Smart Living</span>
+                  <span class="hero-tile-cta">Explore <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-audio2 hero-tile--photo" type="button" onclick="setDealFilter('Audio &amp; Wearables'); scrollToSection('deals'); showToast('Audiophile audio deals');" aria-label="Shop premium audio deals">
+                <img class="hero-tile-photo" src="assets/images/hero/hero-headphones.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Audiophile choice</span>
+                  <span class="hero-tile-title">Studio Sound</span>
+                  <span class="hero-tile-cta">Explore <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-gaming hero-tile--panel" type="button" onclick="setDealFilter('Gaming'); scrollToSection('deals'); showToast('Gaming gear deals');" aria-label="Shop gaming gear deals">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">7.1 surround</span>
+                  <span class="hero-tile-title">Gaming Gear</span>
+                  <span class="hero-tile-cta">Shop now <span aria-hidden="true">→</span></span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/gaming-headset.jpg" alt="" loading="lazy" /></span>
+              </button>
             </div>
-            <div class="hero-visual"><img src="assets/images/hero/hero-macbook.jpg" alt="MacBook Pro M4" /></div>
-          </article>
+          </div>
 
-          <!-- Slide 3: Sony WH-1000XM6 -->
-          <article class="hero-slide slide-sony">
-            <div class="hero-arc hero-arc-1"></div>
-            <div class="hero-content">
-              <span class="hero-badge">Audiophile Choice</span>
-              <h2 class="hero-title">Studio ANC Audio</h2>
-              <p class="hero-subtitle">Silence the world. Hear every lossless detail.</p>
-              <div class="hero-specs">
-                <div class="hero-spec-item"><div class="hero-spec-icon">🎧</div><span>8-Mic<br/>Adaptive ANC</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">🔊</div><span>LDAC<br/>Hi-Res Audio</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">⚡</div><span>40H<br/>Playback</span></div>
-              </div>
-              <div class="hero-cta-group">
-                <button class="btn-hero-primary" onclick="setDealFilter('Audio & Wearables'); scrollToSection('deals')">
-                  Shop Audio Deals →
-                </button>
-                <span class="hero-price-tag">Starting at ₹1,649 · Free Express Delivery</span>
-              </div>
+          <!-- Bottom promos carousel -->
+          <div class="hero-carousel hero-row-bottom-carousel" data-interval="5000" role="region" aria-roledescription="carousel" aria-label="More offers">
+            <div class="hero-track">
+              <button class="hero-tile tile-genz hero-tile--photo" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('GenZ edit: 40–70% off');" aria-label="Shop the GenZ edit with 40 to 70 percent off">
+                <img class="hero-tile-photo" src="assets/images/bento/bento-fashion.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">40–70% off</span>
+                  <span class="hero-tile-title">GenZ Edit</span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-books" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('Bestselling books &amp; more');" aria-label="Shop bestsellers in books">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Bestsellers</span>
+                  <span class="hero-tile-title">in Books</span>
+                </span>
+                <span class="hero-tile-art hero-tile-icons" aria-hidden="true">
+                  <img src="assets/images/categories/books.png" alt="" loading="lazy" />
+                  <img src="assets/images/categories/blue-book.png" alt="" loading="lazy" />
+                </span>
+              </button>
+
+              <button class="hero-tile tile-quirky" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('Quirky finds starting at ₹299');" aria-label="Shop quirky finds starting at 299 rupees">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Starting ₹299</span>
+                  <span class="hero-tile-title">Quirky Finds</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/aroma-diffuser.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-saved" type="button" onclick="filterByWishlist();" aria-label="View deals on your saved items">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Your picks</span>
+                  <span class="hero-tile-title">Deals on Saved Items</span>
+                </span>
+                <span class="hero-tile-art hero-tile-icons" aria-hidden="true">
+                  <img src="assets/images/categories/bookmark.png" alt="" loading="lazy" />
+                  <img src="assets/images/categories/cart.png" alt="" loading="lazy" />
+                </span>
+              </button>
+
+              <button class="hero-tile tile-bulk" type="button" onclick="setDealFilter('Power &amp; Tech'); scrollToSection('deals'); showToast('Bulk order discounts on tech');" aria-label="Shop bulk order discounts on tech">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Bulk orders</span>
+                  <span class="hero-tile-title">Extra Discounts</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/smartwatch-bt.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-electronics hero-tile--photo" type="button" onclick="setDealFilter('Audio &amp; Wearables'); scrollToSection('deals'); showToast('Electronics deals up to 60% off');" aria-label="Shop electronics deals up to 60 percent off">
+                <img class="hero-tile-photo" src="assets/images/hero/hero-macbook.jpg" alt="" loading="lazy" />
+                <span class="hero-tile-scrim" aria-hidden="true"></span>
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Up to 60% off</span>
+                  <span class="hero-tile-title">Deals on Electronics</span>
+                </span>
+              </button>
+
+              <button class="hero-tile tile-cameras" type="button" onclick="setDealFilter('Cameras'); scrollToSection('deals'); showToast('4K creator cameras');" aria-label="Shop 4K creator cameras">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">4K creator</span>
+                  <span class="hero-tile-title">Cameras</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/mirrorless-camera.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-chargers" type="button" onclick="setDealFilter('Power &amp; Tech'); scrollToSection('deals'); showToast('Fast chargers &amp; power');" aria-label="Shop fast chargers and power accessories">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">65W GaN</span>
+                  <span class="hero-tile-title">Power Up</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/gan-charger-65w.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-air" type="button" onclick="setDealFilter('Home &amp; Kitchen'); scrollToSection('deals'); showToast('Breathe easy with air purifiers');" aria-label="Shop air purifiers and home wellness">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">HEPA H13</span>
+                  <span class="hero-tile-title">Pure Air</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/air-purifier-hepa.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-beauty" type="button" onclick="setDealFilter('all'); scrollToSection('deals'); showToast('Beauty glow essentials');" aria-label="Shop beauty and skincare essentials">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Glow edit</span>
+                  <span class="hero-tile-title">Beauty</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/vitamin-c-serum.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-kitchen" type="button" onclick="setDealFilter('Home &amp; Kitchen'); scrollToSection('deals'); showToast('Kitchen stars up to 50% off');" aria-label="Shop kitchen appliances up to 50 percent off">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">Up to 50% off</span>
+                  <span class="hero-tile-title">Kitchen Stars</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/air-fryer-45l.jpg" alt="" loading="lazy" /></span>
+              </button>
+
+              <button class="hero-tile tile-security" type="button" onclick="setDealFilter('Smart Home'); scrollToSection('deals'); showToast('Smart home security deals');" aria-label="Shop smart home security deals">
+                <span class="hero-tile-copy">
+                  <span class="hero-tile-kicker">360° AI</span>
+                  <span class="hero-tile-title">Home Security</span>
+                </span>
+                <span class="hero-tile-panel" aria-hidden="true"><img src="assets/images/products/smart-cam-360.jpg" alt="" loading="lazy" /></span>
+              </button>
             </div>
-            <div class="hero-visual"><img src="assets/images/hero/hero-headphones.jpg" alt="Studio ANC headphones" /></div>
-          </article>
+          </div>
 
-          <!-- Slide 4: Smart Home & Kitchen -->
-          <article class="hero-slide slide-smarthome">
-            <div class="hero-arc hero-arc-1"></div>
-            <div class="hero-content">
-              <span class="hero-badge">Home Upgrade Fest</span>
-              <h2 class="hero-title">Smart Living 2026</h2>
-              <p class="hero-subtitle">AI-powered appliances &amp; gourmet kitchen essentials.</p>
-              <div class="hero-specs">
-                <div class="hero-spec-item"><div class="hero-spec-icon">🍳</div><span>Rapid Air<br/>Technology</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">❄️</div><span>5-Star<br/>Eco Inverter</span></div>
-                <div class="hero-spec-item"><div class="hero-spec-icon">🛡️</div><span>2-Year<br/>Warranty</span></div>
-              </div>
-              <div class="hero-cta-group">
-                <button class="btn-hero-primary" onclick="scrollToSection('bento')">
-                  Explore Home →
-                </button>
-                <span class="hero-price-tag">Flat 50% Off on Combo Bundles</span>
-              </div>
-            </div>
-            <div class="hero-visual"><img src="assets/images/hero/hero-kitchen.jpg" alt="Smart home kitchen" /></div>
-          </article>
-        </div>
-
-        <!-- Carousel Controls -->
-        <button class="carousel-arrow carousel-prev" id="heroPrev" aria-label="Previous Slide">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
-        <button class="carousel-arrow carousel-next" id="heroNext" aria-label="Next Slide">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </button>
-
-        <div class="carousel-dots" id="heroDots">
-          <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
-          <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
-          <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
-          <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
+          <button class="hero-autoplay-toggle" id="heroAutoplayToggle" type="button" aria-label="Pause featured offers autoplay" aria-pressed="false">
+            <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"></rect><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"></rect></svg>
+            <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+          </button>
         </div>
       </div>
     </section>
