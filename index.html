@@ -199,7 +199,7 @@
       <!-- Secondary Category Strip & Mega Menu -->
       <nav class="nav-bar" aria-label="Primary Categories">
         <div class="nav-inner">
-          <button class="all-cats-btn" id="megaMenuBtn">
+          <button class="all-cats-btn" id="megaMenuBtn" aria-expanded="false" aria-controls="megaMenu">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -219,40 +219,201 @@
           <a href="#footer" class="nav-link">Books</a>
           <a href="#footer" class="nav-link">More ▾</a>
         </div>
-
-        <!-- Interactive Mega Menu -->
-        <div class="mega-menu" id="megaMenu">
-          <div class="mega-col">
-            <h4>Mobiles &amp; Computing</h4>
-            <ul>
-              <li><button onclick="selectMegaCategory('Computing')">Flagship Smartphones &amp; iPhone 17 Pro</button></li>
-              <li><button onclick="selectMegaCategory('Computing')">Ultrabooks &amp; Performance Laptops</button></li>
-              <li><button onclick="selectMegaCategory('Cameras')">Mirrorless &amp; 4K Action Cameras</button></li>
-              <li><button onclick="selectMegaCategory('Gaming')">Pro Gaming Headsets &amp; Consoles</button></li>
-            </ul>
-          </div>
-          <div class="mega-col">
-            <h4>Audio &amp; Smart Wearables</h4>
-            <ul>
-              <li><button onclick="selectMegaCategory('Audio & Wearables')">ANC Wireless Earbuds</button></li>
-              <li><button onclick="selectMegaCategory('Audio & Wearables')">AMOLED Health Smartwatches</button></li>
-              <li><button onclick="selectMegaCategory('Audio & Wearables')">20W Deep Bass Bluetooth Speakers</button></li>
-              <li><button onclick="selectMegaCategory('Audio & Wearables')">Studio Over-Ear Headphones</button></li>
-            </ul>
-          </div>
-          <div class="mega-col">
-            <h4>Home, Kitchen &amp; Lifestyle</h4>
-            <ul>
-              <li><button onclick="closePopovers(); scrollToSection('bento')">Digital Air Fryers &amp; Blenders</button></li>
-              <li><button onclick="closePopovers(); scrollToSection('bento')">Smart Washing Machines</button></li>
-              <li><button onclick="closePopovers(); scrollToSection('bento')">Fashion Fest Menswear &amp; Womenswear</button></li>
-              <li><button onclick="closePopovers(); scrollToSection('deals')">Under ₹5,000 Lightning Deals</button></li>
-            </ul>
-          </div>
-        </div>
       </nav>
     </div>
   </header>
+
+  <!-- Interactive All Categories Drawer -->
+  <div class="mega-menu" id="megaMenu" role="dialog" aria-label="All Categories" aria-hidden="true">
+    <div class="mega-menu-top">
+      <div class="mega-menu-head">
+        <div class="mega-menu-heading">
+          <span class="mega-menu-eyebrow">Explore HappyCart</span>
+          <h3 class="mega-menu-title">All Categories</h3>
+          <p class="mega-menu-subtitle">Find everything you need, faster.</p>
+        </div>
+        <button type="button" class="close-btn mega-menu-close" id="megaMenuCloseBtn" aria-label="Close categories">✕</button>
+      </div>
+      <div class="mega-menu-search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="megaMenuSearch" class="mega-menu-search" placeholder="Search categories..." autocomplete="off" aria-label="Search categories" />
+        <button type="button" class="mega-menu-search-clear" id="megaMenuSearchClear" aria-label="Clear category search">✕</button>
+      </div>
+    </div>
+
+    <div class="mega-menu-body" id="megaMenuBody">
+      <div class="mega-col mega-col--tech">
+        <div class="mega-col-head">
+          <span class="mega-col-accent" aria-hidden="true"></span>
+          <div class="mega-col-heading">
+            <span class="mega-col-kicker">Tech</span>
+            <h4>Mobiles &amp; Computing</h4>
+            <span class="mega-col-caption">Phones, laptops &amp; cameras</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Computing')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/mobile.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Flagship Smartphones</span>
+                <span class="mega-item-meta">iPhone 17 Pro &amp; more</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Computing')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/laptop.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Ultrabooks &amp; Laptops</span>
+                <span class="mega-item-meta">Performance picks</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Cameras')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/camera.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Mirrorless &amp; Action Cameras</span>
+                <span class="mega-item-meta">4K creator gear</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Gaming')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/joystick.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Gaming Headsets &amp; Consoles</span>
+                <span class="mega-item-meta">Pro gaming gear</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mega-col mega-col--audio">
+        <div class="mega-col-head">
+          <span class="mega-col-accent" aria-hidden="true"></span>
+          <div class="mega-col-heading">
+            <span class="mega-col-kicker">Audio</span>
+            <h4>Audio &amp; Smart Wearables</h4>
+            <span class="mega-col-caption">Sound, wearables &amp; smart tech</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Audio & Wearables')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/headphone.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">ANC Wireless Earbuds</span>
+                <span class="mega-item-meta">Noise-free listening</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Audio & Wearables')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/watch.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">AMOLED Smartwatches</span>
+                <span class="mega-item-meta">Health &amp; fitness tracking</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Audio & Wearables')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/speaker.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Bluetooth Speakers</span>
+                <span class="mega-item-meta">20W deep bass</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="selectMegaCategory('Audio & Wearables')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/headphone.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Studio Headphones</span>
+                <span class="mega-item-meta">Immersive over-ear sound</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mega-col mega-col--lifestyle">
+        <div class="mega-col-head">
+          <span class="mega-col-accent" aria-hidden="true"></span>
+          <div class="mega-col-heading">
+            <span class="mega-col-kicker">Lifestyle</span>
+            <h4>Home, Kitchen &amp; Lifestyle</h4>
+            <span class="mega-col-caption">Kitchen, fashion &amp; daily deals</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <button type="button" onclick="closePopovers(); scrollToSection('bento')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/cooking.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Air Fryers &amp; Blenders</span>
+                <span class="mega-item-meta">Smart kitchen upgrades</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="closePopovers(); scrollToSection('bento')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/house.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Smart Washing Machines</span>
+                <span class="mega-item-meta">Effortless laundry</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="closePopovers(); scrollToSection('bento')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/dress.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Menswear &amp; Womenswear</span>
+                <span class="mega-item-meta">Fashion Fest styles</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="closePopovers(); scrollToSection('deals')">
+              <span class="mega-item-icon" aria-hidden="true"><img src="assets/images/categories/cart.png" alt="" loading="lazy" decoding="async" /></span>
+              <span class="mega-item-text">
+                <span class="mega-item-label">Lightning Deals</span>
+                <span class="mega-item-meta">Under ₹5,000</span>
+              </span>
+              <span class="mega-item-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mega-deal-card">
+        <span class="mega-deal-badge">Mega Deals</span>
+        <h4>Up to 60% off</h4>
+        <p>Limited-time offers on electronics, fashion &amp; more.</p>
+        <button type="button" onclick="closePopovers(); scrollToSection('deals')">Shop Deals →</button>
+      </div>
+
+      <div class="mega-menu-empty" id="megaMenuEmpty" role="status" hidden>No categories found. Try another search.</div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        3. HERO CAROUSEL BANNER (iPhone 17 Pro + 3 Interactive Slides)

@@ -731,7 +731,7 @@ function openSearchScopeMenu(focusFirst = false) {
   searchScopeMenu.classList.add('open');
   searchScopeBtn.setAttribute('aria-expanded', 'true');
   document.getElementById('accountPopover').classList.remove('open');
-  document.getElementById('megaMenu').classList.remove('open');
+  closeMegaMenu();
   searchDropdown.classList.remove('open');
   if (focusFirst) {
     const target = searchScopeMenu.querySelector('.scope-option.active') || searchScopeMenu.querySelector('.scope-option');
@@ -1008,10 +1008,51 @@ function closeAllOverlays() {
   closePopovers();
 }
 
+function filterMegaMenu(query) {
+  const term = String(query || '').trim().toLowerCase();
+  let totalMatches = 0;
+
+  document.querySelectorAll('#megaMenu .mega-col').forEach((group) => {
+    let groupMatches = 0;
+    group.querySelectorAll('li').forEach((item) => {
+      const isMatch = !term || item.textContent.toLowerCase().includes(term);
+      item.classList.toggle('is-hidden', !isMatch);
+      if (isMatch) groupMatches += 1;
+    });
+    group.classList.toggle('is-hidden', groupMatches === 0);
+    totalMatches += groupMatches;
+  });
+
+  const empty = document.getElementById('megaMenuEmpty');
+  if (empty) empty.hidden = totalMatches !== 0;
+  const body = document.getElementById('megaMenuBody');
+  if (body) body.classList.toggle('is-filtering', Boolean(term));
+}
+
+function resetMegaMenuFilter() {
+  const input = document.getElementById('megaMenuSearch');
+  if (input) input.value = '';
+  filterMegaMenu('');
+}
+
+function closeMegaMenu() {
+  const menu = document.getElementById('megaMenu');
+  if (!menu) return;
+  const wasOpen = menu.classList.contains('open');
+  menu.classList.remove('open');
+  menu.setAttribute('aria-hidden', 'true');
+  resetMegaMenuFilter();
+  const button = document.getElementById('megaMenuBtn');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  if (wasOpen && !document.querySelector('.cart-drawer.open, .modal-box.open, .mobile-categories-screen.open')) {
+    backdrop.classList.remove('open');
+  }
+}
+
 function closePopovers() {
   closeSearchScopeMenu();
   document.getElementById('accountPopover').classList.remove('open');
-  document.getElementById('megaMenu').classList.remove('open');
+  closeMegaMenu();
   searchDropdown.classList.remove('open');
 }
 
@@ -1032,8 +1073,54 @@ document.getElementById('megaMenuBtn').addEventListener('click', (e) => {
   e.stopPropagation();
   const menu = document.getElementById('megaMenu');
   const isOpen = menu.classList.contains('open');
-  closePopovers();
-  if (!isOpen) menu.classList.add('open');
+  closeAllOverlays();
+  if (!isOpen) {
+    backdrop.classList.add('open');
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+    e.currentTarget.setAttribute('aria-expanded', 'true');
+  }
+});
+
+document.getElementById('megaMenuCloseBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeMegaMenu();
+  document.getElementById('megaMenuBtn').focus();
+});
+
+const megaMenuSearchInput = document.getElementById('megaMenuSearch');
+const megaMenuSearchClear = document.getElementById('megaMenuSearchClear');
+
+if (megaMenuSearchInput) {
+  megaMenuSearchInput.addEventListener('input', () => {
+    filterMegaMenu(megaMenuSearchInput.value);
+  });
+
+  megaMenuSearchInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    if (megaMenuSearchInput.value) {
+      resetMegaMenuFilter();
+      megaMenuSearchInput.focus();
+    } else {
+      closeMegaMenu();
+      document.getElementById('megaMenuBtn').focus();
+    }
+  });
+}
+
+if (megaMenuSearchClear) {
+  megaMenuSearchClear.addEventListener('click', () => {
+    resetMegaMenuFilter();
+    if (megaMenuSearchInput) megaMenuSearchInput.focus();
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('megaMenu').classList.contains('open')) {
+    closeMegaMenu();
+    document.getElementById('megaMenuBtn').focus();
+  }
 });
 
 function selectMegaCategory(cat) {
@@ -1043,7 +1130,7 @@ function selectMegaCategory(cat) {
 }
 
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.account-wrapper') && !e.target.closest('.nav-bar') && !e.target.closest('.search-wrapper')) {
+  if (!e.target.closest('.account-wrapper') && !e.target.closest('.nav-bar') && !e.target.closest('.search-wrapper') && !e.target.closest('#megaMenu')) {
     closePopovers();
   }
 });
