@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="yellow" x1="120" y1="190" x2="280" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="green" x1="110" y1="150" x2="290" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34d399"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 220) rotate(90) scale(170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d1fae5"/>
+      <stop offset="1" stop-color="#d1fae5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="78" y="86" width="260" height="278" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1938" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="220" r="170" fill="url(#glow)"/>
+  <ellipse cx="200" cy="344" rx="112" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <rect x="112" y="252" width="176" height="54" rx="16" fill="url(#yellow)" transform="rotate(-7 112 252)"/>
+    <rect x="112" y="252" width="176" height="22" rx="11" fill="url(#green)" transform="rotate(-7 112 252)"/>
+    <rect x="112" y="202" width="176" height="54" rx="16" fill="url(#yellow)" transform="rotate(5 112 202)"/>
+    <rect x="112" y="202" width="176" height="22" rx="11" fill="url(#green)" transform="rotate(5 112 202)"/>
+    <rect x="120" y="148" width="160" height="54" rx="16" fill="url(#yellow)" transform="rotate(-4 120 148)"/>
+    <rect x="120" y="148" width="160" height="22" rx="11" fill="url(#green)" transform="rotate(-4 120 148)"/>
+    <path d="M150 174L161 185L153 196" stroke="#065f46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    <path d="M176 174L187 185L179 196" stroke="#065f46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    <circle cx="290" cy="160" r="12" fill="#ffffff" opacity="0.85"/>
+    <circle cx="312" cy="188" r="7" fill="#ffffff" opacity="0.7"/>
+    <circle cx="108" cy="128" r="9" fill="#ffffff" opacity="0.75"/>
+    <circle cx="94" cy="158" r="5" fill="#ffffff" opacity="0.6"/>
+  </g>
+</svg>

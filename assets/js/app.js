@@ -428,6 +428,7 @@ if (heroAutoplayToggle && heroCarousels.length > 0) {
 // =========================================================================
 function renderCategoryStrip() {
   const grid = document.getElementById('categoryGrid');
+  if (!grid) return;
   const card = (cat, index, isClone = false) => `
     <button class="cat-card" data-cat-index="${index}" ${isClone ? 'tabindex="-1"' : ''} onclick="handleCategoryTileClick('${cat.name}', '${cat.filter}', this)">
       <div class="cat-icon-tile">${cat.svg}</div>
@@ -456,6 +457,7 @@ function handleCategoryTileClick(name, filter, btnEl) {
 
 function renderProducts() {
   const grid = document.getElementById('productsGrid');
+  if (!grid) return;
   let list = [...PRODUCTS];
 
   if (state.activeFilter === 'under5k') {
@@ -568,6 +570,7 @@ function buildProductCardHTML(product) {
 }
 
 function renderAllMarketplaceSections() {
+  if (!document.getElementById('fashionCollectionGrid')) return;
   // Fashion Flash Deal
   document.getElementById('fashionCollectionGrid').innerHTML = FASHION_COLLECTIONS.map(c => `
     <div class="collection-card" onclick="showToast('Exploring ${c.name} (${c.offer})')">
@@ -682,6 +685,7 @@ function renderAllMarketplaceSections() {
 
 function renderBrowsingHistory() {
   const container = document.getElementById('browsingHistoryGrid');
+  if (!container) return;
   const items = state.history.map(id => ALL_CATALOG.find(p => p.id === id)).filter(Boolean);
   if (items.length === 0) {
     container.innerHTML = `<p style="grid-column: 1 / -1; font-size: 0.84rem; color: var(--text-muted); padding: 16px; background: var(--bg-surface); border-radius: var(--radius-md);">Click Quick View on any product to build your personal browsing history.</p>`;
@@ -805,6 +809,7 @@ function addToCart(productId) {
   renderAllMarketplaceSections();
   renderCartDrawer();
   bumpBadge('cartBadge');
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
   showToast(`Added "${product.title}" to your cart`);
 }
 
@@ -820,6 +825,7 @@ function addSpecialHeroItem(key) {
   saveState();
   syncBadges();
   renderCartDrawer();
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
   openCartDrawer();
   showToast(`Added ${special.title} to your cart!`);
 }
@@ -837,6 +843,7 @@ function updateCartQty(productId, delta) {
   renderProducts();
   renderAllMarketplaceSections();
   renderCartDrawer();
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
 }
 
 function toggleWishlist(productId) {
@@ -855,6 +862,7 @@ function toggleWishlist(productId) {
   renderProducts();
   renderAllMarketplaceSections();
   bumpBadge('wishlistBadge');
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
 }
 
 function toggleCompare(productId) {
@@ -877,6 +885,7 @@ function toggleCompare(productId) {
   syncBadges();
   renderProducts();
   renderAllMarketplaceSections();
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
 }
 
 function openCompareModal() {
@@ -998,6 +1007,7 @@ function handleCheckout() {
   syncBadges();
   renderProducts();
   renderCartDrawer();
+  document.dispatchEvent(new CustomEvent('happycart:catalogchange'));
   closeAllOverlays();
   showToast(`✅ Order confirmed (${total})! Delivering soon to ${state.pincode}.`);
 }
@@ -1022,6 +1032,7 @@ const SEARCH_SCOPES = [
   { value: 'Power & Tech', label: 'Power & Tech', short: 'Power', icon: '⚡' },
   { value: 'Smart Home', label: 'Smart Home', short: 'Smart Home', icon: '🏠' },
   { value: 'Home & Kitchen', label: 'Home & Kitchen', short: 'Kitchen', icon: '🍳' },
+  { value: 'Home Improvement', label: 'Home Improvement', short: 'Home Fix', icon: '🧰' },
   { value: 'Beauty', label: 'Beauty', short: 'Beauty', icon: '✨' }
 ];
 
@@ -1507,6 +1518,7 @@ document.addEventListener('click', (event) => {
 let remainingSeconds = 4 * 3600 + 28 * 60 + 19;
 function startDealTimer() {
   const el = document.getElementById('dealCountdown');
+  if (!el) return;
   setInterval(() => {
     if (remainingSeconds <= 0) remainingSeconds = 5 * 3600;
     remainingSeconds--;
@@ -1549,6 +1561,15 @@ window.addEventListener('DOMContentLoaded', () => {
   syncBadges();
   renderCartDrawer();
   startDealTimer();
+
+  const pendingFilter = sessionStorage.getItem('happycart_pending_filter');
+  if (pendingFilter) {
+    sessionStorage.removeItem('happycart_pending_filter');
+    setDealFilter(pendingFilter);
+    if (location.hash === '#deals') {
+      window.setTimeout(() => scrollToSection('deals'), 80);
+    }
+  }
 });
   
 

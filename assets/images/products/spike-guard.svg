@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="board" x1="96" y1="130" x2="308" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="socket" x1="120" y1="160" x2="280" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cable" x1="290" y1="230" x2="348" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 220) rotate(90) scale(172)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ecff"/>
+      <stop offset="1" stop-color="#e0ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="70" y="92" width="296" height="276" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1938" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="220" r="172" fill="url(#glow)"/>
+  <ellipse cx="200" cy="346" rx="118" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <rect x="82" y="132" width="228" height="156" rx="34" fill="url(#board)" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="98" y="148" width="196" height="124" rx="24" fill="#f8fafc"/>
+    <circle cx="130" cy="176" r="11" fill="#ef4444"/>
+    <rect x="150" y="169" width="52" height="14" rx="7" fill="#1e293b"/>
+    <rect x="112" y="198" width="74" height="58" rx="14" fill="url(#socket)"/>
+    <circle cx="134" cy="218" r="5" fill="#cbd5e1"/>
+    <circle cx="164" cy="218" r="5" fill="#cbd5e1"/>
+    <rect x="138" y="234" width="22" height="8" rx="4" fill="#64748b"/>
+    <rect x="202" y="198" width="74" height="58" rx="14" fill="url(#socket)"/>
+    <circle cx="224" cy="218" r="5" fill="#cbd5e1"/>
+    <circle cx="254" cy="218" r="5" fill="#cbd5e1"/>
+    <rect x="228" y="234" width="22" height="8" rx="4" fill="#64748b"/>
+    <path d="M300 220C330 226 338 258 330 290C326 306 316 316 302 322" stroke="url(#cable)" stroke-width="13" stroke-linecap="round"/>
+    <rect x="288" y="312" width="34" height="26" rx="8" fill="#1e293b"/>
+    <path d="M296 338V346M314 338V346" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+    <path d="M108 166H282" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="pan" x1="110" y1="170" x2="290" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#475569"/>
+      <stop offset="0.45" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="panLight" x1="130" y1="185" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64748b"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="200" y1="150" x2="200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#0b57d0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 220) rotate(90) scale(172)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ecff"/>
+      <stop offset="1" stop-color="#e0ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="84" y="112" width="246" height="258" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1938" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="220" r="172" fill="url(#glow)"/>
+  <ellipse cx="200" cy="346" rx="118" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <path d="M104 253C104 231 122 213 144 213H253C275 213 293 231 293 253V282C293 306 274 325 250 325H147C123 325 104 306 104 282V253Z" fill="url(#pan)"/>
+    <path d="M118 252C118 237 130 225 145 225H252C267 225 279 237 279 252V268H118V252Z" fill="url(#panLight)"/>
+    <rect x="285" y="237" width="74" height="18" rx="9" fill="#0f172a"/>
+    <rect x="315" y="233" width="48" height="26" rx="13" fill="#1e293b"/>
+    <circle cx="200" cy="225" r="8" fill="#93c5fd"/>
+    <path d="M132 174C132 154 149 138 169 138H238C258 138 275 154 275 174V220H132V174Z" fill="url(#pan)"/>
+    <path d="M143 170C143 158 153 149 166 149H241C254 149 264 158 264 170V187H143V170Z" fill="url(#accent)"/>
+    <ellipse cx="204" cy="145" rx="70" ry="14" fill="#1e293b"/>
+    <ellipse cx="204" cy="145" rx="57" ry="9" fill="#0b57d0"/>
+    <path d="M88 190C88 178 98 168 110 168H136C148 168 158 178 158 190V205H88V190Z" fill="url(#panLight)"/>
+    <rect x="154" y="187" width="42" height="13" rx="6.5" fill="#0f172a"/>
+    <path d="M117 168V148" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="body" x1="90" y1="250" x2="310" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8fafc"/>
+      <stop offset="0.5" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="jar" x1="170" y1="78" x2="250" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#bfdbfe" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="170" y1="65" x2="250" y2="95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#0b57d0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 210) rotate(90) scale(168)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ecff"/>
+      <stop offset="1" stop-color="#e0ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="68" y="45" width="268" height="318" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1938" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="210" r="168" fill="url(#glow)"/>
+  <ellipse cx="200" cy="345" rx="116" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <path d="M112 263H288L274 327C271 338 261 345 250 345H150C139 345 129 338 126 327L112 263Z" fill="url(#body)"/>
+    <rect x="108" y="249" width="184" height="30" rx="15" fill="#0f172a"/>
+    <circle cx="160" cy="292" r="12" fill="#0b57d0"/>
+    <circle cx="160" cy="292" r="5" fill="#ffffff"/>
+    <rect x="190" y="280" width="64" height="24" rx="9" fill="#1e293b"/>
+    <path d="M202 288H242" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+    <path d="M202 296H232" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <path d="M168 262L174 201H249L255 262H168Z" fill="url(#jar)" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M176 214H247" stroke="#ffffff" stroke-width="5" opacity="0.9"/>
+    <rect x="166" y="188" width="92" height="20" rx="10" fill="url(#lid)"/>
+    <circle cx="212" cy="179" r="14" fill="#0f172a"/>
+    <circle cx="212" cy="179" r="6" fill="#93c5fd"/>
+    <path d="M263 263L276 209H310L300 263H263Z" fill="url(#jar)" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="272" y="198" width="42" height="15" rx="7.5" fill="url(#lid)"/>
+    <path d="M284 181H303" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M190 243L200 255L210 243" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 237L296 248L303 237" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -43,3 +43,10 @@ Category icons
 Mobile category icons in assets/images/categories are the 3D assets from
 Microsoft Fluent Emoji (https://github.com/microsoft/fluentui-emoji),
 licensed under the MIT License. Downloaded from the project's public CDN.
+
+Bestseller illustrations
+========================
+The curated bestseller product SVGs in assets/images/products
+(electric-kettle, mixer-grinder, cookware-set, storage-containers,
+flower-bouquet, garbage-bags, scrub-sponges, wall-hooks, lint-roller and
+spike-guard) are original HappyCart demo illustrations.

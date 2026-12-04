@@ -251,6 +251,202 @@ const EXTRA_PRODUCTS = [
     reviews: '4,320',
     highlights: ['Whisper-Quiet Ultrasonic Cool Mist', '7 Soothing Mood Lighting Presets', 'BPA-Free 400ml Capacity'],
     image: 'assets/images/products/aroma-diffuser.jpg'
+  },
+  {
+    id: 'electric-kettle-18l',
+    title: 'Electric Kettle 1.8L',
+    subtitle: 'Stainless Steel · Auto Shut-Off',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 1299,
+    mrp: 2499,
+    discount: 48,
+    rating: 4.7,
+    reviews: '11,240',
+    highlights: ['1500W rapid-boil concealed element', 'Cordless 360° swivel base', 'Cool-touch handle and auto shut-off'],
+    image: 'assets/images/products/electric-kettle.svg'
+  },
+  {
+    id: 'mixer-grinder-750w',
+    title: 'Mixer Grinder 750W',
+    subtitle: '3 Jars · Copper Motor',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 3499,
+    mrp: 5999,
+    discount: 42,
+    rating: 4.8,
+    reviews: '9,870',
+    highlights: ['750W copper-wound motor', 'Three stainless steel jars', 'Overload protection with 5-year warranty'],
+    image: 'assets/images/products/mixer-grinder.svg'
+  },
+  {
+    id: 'nonstick-cookware-set',
+    title: 'Non-Stick Cookware Set',
+    subtitle: '5 Pieces · Induction Ready',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 2199,
+    mrp: 3999,
+    discount: 45,
+    rating: 4.6,
+    reviews: '7,430',
+    highlights: ['Five-piece induction-ready set', 'PFOA-free triple-layer coating', 'Even-heat forged aluminium base'],
+    image: 'assets/images/products/cookware-set.svg'
+  },
+  {
+    id: 'kitchen-storage-set',
+    title: 'Airtight Kitchen Storage Set',
+    subtitle: '6 Containers · BPA-Free',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 899,
+    mrp: 1799,
+    discount: 50,
+    rating: 4.5,
+    reviews: '12,110',
+    highlights: ['Six stackable airtight containers', 'BPA-free food-grade plastic', 'Easy-lock silicone seals'],
+    image: 'assets/images/products/storage-containers.svg'
+  },
+  {
+    id: 'fresh-flower-bouquet',
+    title: 'Fresh Chrysanthemum Bouquet',
+    subtitle: 'Hand-Tied · 100 g',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 499,
+    mrp: 899,
+    discount: 44,
+    rating: 4.7,
+    reviews: '6,320',
+    highlights: ['Fresh yellow chrysanthemums', 'Hand-tied with kraft wrap', 'Same-day delivery in select cities'],
+    image: 'assets/images/products/flower-bouquet.svg'
+  },
+  {
+    id: 'garbage-bags-30',
+    title: 'Heavy-Duty Garbage Bags',
+    subtitle: 'Medium · 30 Bags · Drawstring',
+    category: 'Home Improvement',
+    section: 'bestseller',
+    price: 349,
+    mrp: 699,
+    discount: 50,
+    rating: 4.6,
+    reviews: '15,880',
+    highlights: ['Tear-resistant oxo-biodegradable film', 'Secure drawstring closure', 'Leak-proof star-seal base'],
+    image: 'assets/images/products/garbage-bags.svg'
+  },
+  {
+    id: 'scrub-sponge-pack',
+    title: 'Scrub Sponge Pads (6 Pack)',
+    subtitle: 'Dual-Sided · Heavy Duty',
+    category: 'Home Improvement',
+    section: 'bestseller',
+    price: 249,
+    mrp: 499,
+    discount: 50,
+    rating: 4.7,
+    reviews: '22,340',
+    highlights: ['Six dual-sided scrub sponges', 'Non-scratch cleaning surface', 'Rinse-clean antimicrobial foam'],
+    image: 'assets/images/products/scrub-sponges.svg'
+  },
+  {
+    id: 'adhesive-wall-hooks',
+    title: 'Adhesive Wall Hooks (12 Pack)',
+    subtitle: 'Waterproof · No Drilling',
+    category: 'Home Improvement',
+    section: 'bestseller',
+    price: 399,
+    mrp: 799,
+    discount: 50,
+    rating: 4.5,
+    reviews: '18,760',
+    highlights: ['Twelve damage-free adhesive hooks', 'Holds up to 4 kg per hook', 'Waterproof and rust-resistant'],
+    image: 'assets/images/products/wall-hooks.svg'
+  },
+  {
+    id: 'lint-roller',
+    title: 'Reusable Lint Roller',
+    subtitle: 'Extra Sticky · 60 Sheets',
+    category: 'Home Improvement',
+    section: 'bestseller',
+    price: 299,
+    mrp: 599,
+    discount: 50,
+    rating: 4.6,
+    reviews: '9,450',
+    highlights: ['Extra-sticky 60-sheet refill', 'Ergonomic easy-peel handle', 'Perfect for clothes, sofas and cars'],
+    image: 'assets/images/products/lint-roller.svg'
+  },
+  {
+    id: 'spike-guard-extension',
+    title: 'Spike Guard Extension Board',
+    subtitle: '4 Sockets · Surge Protection',
+    category: 'Home Improvement',
+    section: 'bestseller',
+    price: 799,
+    mrp: 1499,
+    discount: 47,
+    rating: 4.7,
+    reviews: '13,200',
+    highlights: ['Four universal sockets with master switch', '1500J surge and overload protection', 'Heavy-duty 2-metre power cord'],
+    image: 'assets/images/products/spike-guard.svg'
+  },
+  {
+    id: 'iphone-17-pro-shop',
+    title: 'iPhone 17 Pro (256GB)',
+    subtitle: 'A19 Pro · Titanium Blue',
+    category: 'Computing',
+    section: 'bestseller',
+    price: 134900,
+    mrp: 144900,
+    discount: 7,
+    rating: 4.9,
+    reviews: '8,760',
+    highlights: ['A19 Pro chip with 6-core GPU', '48MP Pro camera system', 'Titanium frame with Ceramic Shield'],
+    image: 'assets/images/hero/hero-iphone.jpg'
+  },
+  {
+    id: 'macbook-pro-m4',
+    title: 'MacBook Pro M4 14"',
+    subtitle: '16GB · 512GB SSD',
+    category: 'Computing',
+    section: 'bestseller',
+    price: 149900,
+    mrp: 169900,
+    discount: 12,
+    rating: 4.9,
+    reviews: '5,430',
+    highlights: ['Apple M4 chip with 10-core CPU', 'Liquid Retina XDR display', 'Up to 22 hours of battery life'],
+    image: 'assets/images/hero/hero-macbook.jpg'
+  },
+  {
+    id: 'sony-studio-headphones',
+    title: 'Sony Studio Headphones',
+    subtitle: 'Wireless ANC · 40H Battery',
+    category: 'Audio & Wearables',
+    section: 'bestseller',
+    price: 24990,
+    mrp: 34990,
+    discount: 29,
+    rating: 4.8,
+    reviews: '10,980',
+    highlights: ['Industry-leading noise cancellation', '40-hour battery with quick charge', 'Hi-Res Audio and multipoint pairing'],
+    image: 'assets/images/hero/hero-headphones.jpg'
+  },
+  {
+    id: 'pro-kitchen-mixer',
+    title: 'Pro Kitchen Stand Mixer',
+    subtitle: '5.5L Bowl · 10 Speeds',
+    category: 'Home & Kitchen',
+    section: 'bestseller',
+    price: 8999,
+    mrp: 14999,
+    discount: 40,
+    rating: 4.8,
+    reviews: '4,210',
+    highlights: ['Powerful 1000W mixing motor', '5.5L stainless steel bowl', 'Ten speeds with dough hook and whisk'],
+    image: 'assets/images/hero/hero-kitchen.jpg'
   }
 ];
 
@@ -539,4 +735,142 @@ const CATEGORY_MENU = {
       { label: 'Garden & Outdoor', filter: 'all', icon: 'garden' }
     ]
   }
+};
+
+const BESTSELLER_COLLECTIONS = [
+  {
+    id: 'home-kitchen',
+    title: 'Home & Kitchen',
+    description: 'Everyday upgrades our shoppers keep coming back for.',
+    icon: 'cooking',
+    filter: 'Home & Kitchen',
+    items: ['electric-kettle-18l', 'mixer-grinder-750w', 'air-fryer-45l', 'espresso-maker', 'nonstick-cookware-set', 'kitchen-storage-set', 'fresh-flower-bouquet', 'pro-kitchen-mixer']
+  },
+  {
+    id: 'home-improvement',
+    title: 'Home Improvement',
+    description: 'Clever fixes and hard-working essentials for every room.',
+    icon: 'broom',
+    filter: 'Home Improvement',
+    items: ['garbage-bags-30', 'scrub-sponge-pack', 'adhesive-wall-hooks', 'lint-roller', 'spike-guard-extension', 'surge-protector']
+  },
+  {
+    id: 'audio-wearables',
+    title: 'Audio & Wearables',
+    description: 'Sound and smart wearables ranked by real customer love.',
+    icon: 'headphone',
+    filter: 'Audio & Wearables',
+    items: ['earbuds-anc', 'portable-speaker-20w', 'smartwatch-bt', 'gaming-headset', 'sony-studio-headphones']
+  },
+  {
+    id: 'computing-power',
+    title: 'Computing & Power',
+    description: 'Laptops, storage and charging gear that keeps you moving.',
+    icon: 'laptop',
+    filter: 'Computing',
+    items: ['macbook-pro-m4', 'laptop-14-i5', 'iphone-17-pro-shop', 'nvme-ssd-1tb', 'usb-c-hub-7in1', 'gan-charger-65w', 'powerbank-20k']
+  },
+  {
+    id: 'beauty-smart-home',
+    title: 'Beauty & Smart Living',
+    description: 'Self-care and smart-home favourites with standout ratings.',
+    icon: 'lipstick',
+    filter: 'Beauty',
+    items: ['vitamin-c-serum', 'electric-toothbrush', 'smart-cam-360', 'mirrorless-camera', 'aroma-diffuser', 'air-purifier-hepa']
+  }
+];
+
+const BESTSELLER_NEW_IDS = [
+  'electric-kettle-18l',
+  'mixer-grinder-750w',
+  'nonstick-cookware-set',
+  'kitchen-storage-set',
+  'fresh-flower-bouquet',
+  'garbage-bags-30',
+  'scrub-sponge-pack',
+  'adhesive-wall-hooks',
+  'lint-roller',
+  'spike-guard-extension',
+  'iphone-17-pro-shop',
+  'macbook-pro-m4',
+  'sony-studio-headphones',
+  'pro-kitchen-mixer'
+];
+
+const SHOP_DEPARTMENTS = [
+  { label: 'Any Department', filter: 'all', icon: 'cart' },
+  { label: 'Home & Kitchen', filter: 'Home & Kitchen', icon: 'cooking' },
+  { label: 'Home Improvement', filter: 'Home Improvement', icon: 'broom' },
+  { label: 'Audio & Wearables', filter: 'Audio & Wearables', icon: 'headphone' },
+  { label: 'Computing', filter: 'Computing', icon: 'laptop' },
+  { label: 'Cameras', filter: 'Cameras', icon: 'camera' },
+  { label: 'Gaming', filter: 'Gaming', icon: 'joystick' },
+  { label: 'Power & Tech', filter: 'Power & Tech', icon: 'plug' },
+  { label: 'Smart Home', filter: 'Smart Home', icon: 'house' },
+  { label: 'Beauty', filter: 'Beauty', icon: 'lipstick' }
+];
+
+const SHOP_PRICE_FILTERS = [
+  { label: 'Under ₹500', id: 'under-500', min: 0, max: 500 },
+  { label: '₹500 – ₹2,000', id: '500-2000', min: 500, max: 2000 },
+  { label: '₹2,000 – ₹10,000', id: '2000-10000', min: 2000, max: 10000 },
+  { label: 'Above ₹10,000', id: 'above-10000', min: 10000, max: Infinity }
+];
+
+const SHOP_RATING_FILTERS = [
+  { label: '4★ & up', value: 4 },
+  { label: '3★ & up', value: 3 }
+];
+
+const SHOP_DISCOUNT_FILTERS = [
+  { label: '50% or more', value: 50 },
+  { label: '40% or more', value: 40 },
+  { label: '25% or more', value: 25 }
+];
+
+const CATEGORY_SHORT_LABELS = {
+  'Home & Kitchen': 'Kitchen',
+  'Home Improvement': 'Home Fix',
+  'Audio & Wearables': 'Audio',
+  'Power & Tech': 'Power',
+  'Smart Home': 'Smart Home',
+  'Computing': 'Computing',
+  'Cameras': 'Cameras',
+  'Gaming': 'Gaming',
+  'Beauty': 'Beauty'
+};
+
+const CATEGORY_SWATCHES = {
+  'Audio & Wearables': ['#0f172a', '#94a3b8', '#2563eb'],
+  'Computing': ['#cbd5e1', '#334155', '#0b57d0'],
+  'Cameras': ['#1e293b', '#cbd5e1', '#64748b'],
+  'Gaming': ['#0f172a', '#ef4444', '#3b82f6'],
+  'Power & Tech': ['#f8fafc', '#334155', '#0ea5e9'],
+  'Smart Home': ['#f1f5f9', '#0f172a', '#22c55e'],
+  'Home & Kitchen': ['#f8fafc', '#0f172a', '#f59e0b'],
+  'Home Improvement': ['#0f172a', '#22c55e', '#f59e0b'],
+  'Beauty': ['#fdf2f8', '#ec4899', '#fbbf24']
+};
+
+const PRODUCT_SWATCHES = {
+  'electric-kettle-18l': ['#f8fafc', '#0f172a', '#3b82f6'],
+  'mixer-grinder-750w': ['#f8fafc', '#1e293b', '#0b57d0'],
+  'air-fryer-45l': ['#0f172a', '#f1f5f9', '#3b82f6'],
+  'espresso-maker': ['#cbd5e1', '#0f172a', '#b45309'],
+  'nonstick-cookware-set': ['#0f172a', '#dc2626', '#64748b'],
+  'fresh-flower-bouquet': ['#f59e0b', '#fbbf24', '#ec4899'],
+  'garbage-bags-30': ['#0f172a', '#334155', '#3b82f6'],
+  'scrub-sponge-pack': ['#22c55e', '#f59e0b', '#0ea5e9'],
+  'adhesive-wall-hooks': ['#f8fafc', '#bfdbfe', '#0f172a'],
+  'lint-roller': ['#3b82f6', '#fbbf24', '#0f172a'],
+  'spike-guard-extension': ['#f8fafc', '#0f172a', '#ef4444'],
+  'iphone-17-pro-shop': ['#93c5fd', '#cbd5e1', '#0f172a'],
+  'macbook-pro-m4': ['#cbd5e1', '#0f172a', '#64748b'],
+  'sony-studio-headphones': ['#0f172a', '#cbd5e1', '#3b82f6'],
+  'pro-kitchen-mixer': ['#f8fafc', '#0f172a', '#f59e0b'],
+  'earbuds-anc': ['#f8fafc', '#0f172a', '#3b82f6'],
+  'smartwatch-bt': ['#0f172a', '#cbd5e1', '#ef4444'],
+  'portable-speaker-20w': ['#0f172a', '#ef4444', '#3b82f6'],
+  'vitamin-c-serum': ['#fdf2f8', '#f9a8d4', '#f59e0b'],
+  'electric-toothbrush': ['#f8fafc', '#ec4899', '#3b82f6']
 };

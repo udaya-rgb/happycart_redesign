@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="jarA" x1="90" y1="180" x2="180" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="jarB" x1="180" y1="130" x2="270" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="120" y1="150" x2="280" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0b57d0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 230) rotate(90) scale(175)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ecff"/>
+      <stop offset="1" stop-color="#e0ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="62" y="104" width="290" height="258" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#0b1938" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="230" r="175" fill="url(#glow)"/>
+  <ellipse cx="200" cy="344" rx="126" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <rect x="88" y="226" width="96" height="104" rx="18" fill="url(#jarA)" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="82" y="210" width="108" height="30" rx="14" fill="url(#lid)"/>
+    <rect x="104" y="244" width="64" height="56" rx="8" fill="#ffffff" opacity="0.6"/>
+    <rect x="158" y="190" width="106" height="140" rx="20" fill="url(#jarB)" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="151" y="172" width="120" height="32" rx="15" fill="url(#lid)"/>
+    <rect x="176" y="210" width="70" height="80" rx="9" fill="#ffffff" opacity="0.6"/>
+    <rect x="246" y="250" width="84" height="80" rx="16" fill="url(#jarA)" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="240" y="236" width="96" height="26" rx="13" fill="url(#lid)"/>
+    <rect x="258" y="264" width="60" height="46" rx="7" fill="#ffffff" opacity="0.6"/>
+    <path d="M118 258H154" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M190 224H236" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M268 276H306" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>

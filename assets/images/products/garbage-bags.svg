@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bag" x1="120" y1="120" x2="285" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334155"/>
+      <stop offset="0.55" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="130" y1="170" x2="280" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="label" x1="150" y1="190" x2="250" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#0b57d0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(200 220) rotate(90) scale(170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ecff"/>
+      <stop offset="1" stop-color="#e0ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="82" y="52" width="248" height="306" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1938" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="220" r="170" fill="url(#glow)"/>
+  <ellipse cx="200" cy="344" rx="108" ry="16" fill="#0b1938" opacity="0.1"/>
+  <g filter="url(#shadow)">
+    <path d="M120 98H280L270 120C268 126 262 130 256 130H144C138 130 132 126 130 120L120 98Z" fill="url(#bag)"/>
+    <path d="M136 130H264L279 300C281 318 267 333 249 333H151C133 333 119 318 121 300L136 130Z" fill="url(#bag)"/>
+    <path d="M146 146H254L260 204H140L146 146Z" fill="url(#bag)" opacity="0.6"/>
+    <path d="M142 166C167 154 233 154 258 166" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M144 182C170 171 230 171 256 182" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+    <rect x="153" y="206" width="94" height="82" rx="15" fill="url(#label)"/>
+    <path d="M176 224H224" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M169 241H231" stroke="#bfdbfe" stroke-width="5" stroke-linecap="round"/>
+    <path d="M177 256H223" stroke="#bfdbfe" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="200" cy="278" r="10" fill="#ffffff"/>
+    <path d="M196 278L199 281L205 274" stroke="#0b57d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M126 300C144 309 256 309 274 300" stroke="#64748b" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>
