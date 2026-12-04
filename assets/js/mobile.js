@@ -243,6 +243,10 @@
 
   function updateActiveFromScroll() {
     if (!isMobile() || !tabbar || overlayIsOpen()) return;
+    if (document.body.classList.contains('cart-page-body')) {
+      setActiveTab('cart');
+      return;
+    }
 
     const probe = window.scrollY + 150;
     const categories = document.getElementById('categories');

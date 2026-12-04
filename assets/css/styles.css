@@ -4261,6 +4261,25 @@ a {
   transform: translateY(-2px);
 }
 
+.drawer-view-cart {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  text-align: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--brand-soft-border);
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: all var(--transition-fast);
+}
+
+.drawer-view-cart:hover {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
 /* Centered Modals (Quick View & Pincode) */
 .modal-box {
   position: fixed;

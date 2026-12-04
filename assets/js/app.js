@@ -8,7 +8,14 @@ const state = {
   wishlist: JSON.parse(localStorage.getItem('happycart_wishlist') || '[]'),
   compare: JSON.parse(localStorage.getItem('happycart_compare') || '[]'),
   history: JSON.parse(localStorage.getItem('happycart_history') || '["earbuds-anc","smartwatch-bt","laptop-14-i5","mirrorless-camera","gan-charger-65w","air-fryer-45l"]'),
-  appliedCoupon: null,
+  appliedCoupon: (function () {
+    try {
+      const stored = JSON.parse(localStorage.getItem('happycart_coupon') || 'null');
+      return stored && stored.code ? stored : null;
+    } catch (error) {
+      return null;
+    }
+  })(),
   activeFilter: 'all',
   searchQuery: ''
 };
@@ -20,6 +27,11 @@ function saveState() {
   localStorage.setItem('happycart_wishlist', JSON.stringify(state.wishlist));
   localStorage.setItem('happycart_compare', JSON.stringify(state.compare));
   localStorage.setItem('happycart_history', JSON.stringify(state.history));
+  if (state.appliedCoupon) {
+    localStorage.setItem('happycart_coupon', JSON.stringify(state.appliedCoupon));
+  } else {
+    localStorage.removeItem('happycart_coupon');
+  }
 }
 
 function formatINR(num) {
@@ -726,6 +738,7 @@ function copyCouponCode(code, discountAmt) {
   document.body.removeChild(tempInput);
 
   state.appliedCoupon = { code, discount: discountAmt };
+  saveState();
   renderCartDrawer();
   showToast(`🎟️ Copied & applied coupon "${code}" (-${formatINR(discountAmt)})!`);
 }
@@ -735,10 +748,12 @@ function applyCartCoupon() {
   const found = COUPONS_DATA.find(c => c.code === code);
   if (found) {
     state.appliedCoupon = { code: found.code, discount: found.discount };
+    saveState();
     renderCartDrawer();
     showToast(`✅ Coupon "${found.code}" applied!`);
   } else if (code === 'WELCOME100') {
     state.appliedCoupon = { code: 'WELCOME100', discount: 100 };
+    saveState();
     renderCartDrawer();
     showToast('✅ Newsletter coupon "WELCOME100" applied!');
   } else {
@@ -751,6 +766,7 @@ function handleNewsletterSubmit(e) {
   const email = document.getElementById('newsletterEmail').value.trim();
   if (email) {
     state.appliedCoupon = { code: 'WELCOME100', discount: 100 };
+    saveState();
     renderCartDrawer();
     document.getElementById('newsletterEmail').value = '';
     showToast('🎉 Subscribed! Coupon "WELCOME100" (₹100 Off) unlocked & applied to your cart.');
@@ -1328,6 +1344,7 @@ function applyPincode(cityPin) {
   document.getElementById('deliveryCityText').textContent = cityPin;
   saveState();
   closeAllOverlays();
+  document.dispatchEvent(new CustomEvent('happycart:pincodechange', { detail: { pincode: cityPin } }));
   showToast(`📍 Delivery location updated to ${cityPin}`);
 }
 
@@ -1346,6 +1363,8 @@ function closeAllOverlays() {
   quickViewModal.classList.remove('open');
   pincodeModal.classList.remove('open');
   document.getElementById('compareModal').classList.remove('open');
+  const checkoutModal = document.getElementById('checkoutModal');
+  if (checkoutModal) checkoutModal.classList.remove('open');
   const mobileCategoriesScreen = document.getElementById('mobileCategoriesScreen');
   if (mobileCategoriesScreen) {
     mobileCategoriesScreen.classList.remove('open');
