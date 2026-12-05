@@ -805,6 +805,19 @@ a {
   box-shadow: var(--shadow-glow);
 }
 
+a.account-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+a.account-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(11, 87, 208, 0.34);
+}
+
 .popover-link {
   display: flex;
   align-items: center;
