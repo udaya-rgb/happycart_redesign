@@ -747,6 +747,14 @@
     }).observe(deliverySource, { childList: true, characterData: true, subtree: true });
   }
 
+  try {
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery) {
+      productsState.query = initialQuery.trim();
+      if (searchInput) searchInput.value = initialQuery.trim();
+    }
+  } catch (error) {}
+
   createMobileControls();
   renderPage();
 

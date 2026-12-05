@@ -238,9 +238,9 @@
     } catch (error) {
       redirect = null;
     }
-    if (!redirect) return 'index.html';
+    if (!redirect) return 'profile.html';
     const isRelative = !/^(?:[a-z]+:)?\/\//i.test(redirect) && redirect.indexOf('..') !== 0;
-    return isRelative ? redirect : 'index.html';
+    return isRelative ? redirect : 'profile.html';
   }
 
   function saveUser(name, identifier) {
