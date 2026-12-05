@@ -1475,3 +1475,23 @@
     scroll-behavior: auto;
   }
 }
+
+.bs-visual {
+  cursor: pointer;
+}
+
+.bs-visual:focus-visible,
+.product-visual-box:focus-visible {
+  outline: 3px solid var(--brand-soft-border);
+  outline-offset: 2px;
+}
+
+.bs-card:hover .quick-view-pill,
+.bs-card:focus-within .quick-view-pill {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.quick-view-pill {
+  cursor: pointer;
+}

@@ -247,6 +247,13 @@
       setActiveTab('cart');
       return;
     }
+    if (document.body.classList.contains('product-page-body')) {
+      tabbar.querySelectorAll('.mobile-tab').forEach(function (tab) {
+        tab.classList.remove('active');
+        tab.removeAttribute('aria-current');
+      });
+      return;
+    }
 
     const probe = window.scrollY + 150;
     const categories = document.getElementById('categories');

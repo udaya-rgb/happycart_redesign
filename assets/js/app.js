@@ -38,6 +38,11 @@ function formatINR(num) {
   return '₹' + Number(num).toLocaleString('en-IN');
 }
 
+function goToProduct(productId) {
+  if (!productId) return;
+  window.location.href = 'product.html?id=' + encodeURIComponent(productId);
+}
+
 // =========================================================================
 // D. THEME INITIALIZATION & TOGGLE
 // =========================================================================
@@ -540,9 +545,9 @@ function buildProductCardHTML(product) {
         </div>
       </div>
 
-      <div class="product-visual-box" onclick="openQuickView('${product.id}')">
+      <div class="product-visual-box" role="button" tabindex="0" onclick="goToProduct('${product.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToProduct('${product.id}');}" aria-label="View product details">
         <img src="${product.image}" alt="" loading="lazy" />
-        <span class="quick-view-pill">Quick View</span>
+        <button type="button" class="quick-view-pill" onclick="event.stopPropagation(); openQuickView('${product.id}')">Quick View</button>
       </div>
 
       <div>
@@ -551,7 +556,7 @@ function buildProductCardHTML(product) {
           <span>${product.rating}</span>
           <span style="color: var(--text-muted); font-weight: 500;">(${product.reviews})</span>
         </div>
-        <h3 class="product-title" onclick="openQuickView('${product.id}')">${product.title}</h3>
+        <h3 class="product-title" onclick="goToProduct('${product.id}')">${product.title}</h3>
         <p class="product-subtitle">${product.subtitle}</p>
       </div>
 
@@ -656,7 +661,7 @@ function renderAllMarketplaceSections() {
         </div>
         <div class="quad-mini-grid">
           ${miniItems.map(item => `
-            <div class="quad-mini-item" onclick="openQuickView('${item.id}')">
+            <div class="quad-mini-item" onclick="goToProduct('${item.id}')">
               <div class="quad-mini-thumb"><img src="${item.image}" alt="" loading="lazy" /></div>
               <div class="quad-mini-label">${item.title}</div>
             </div>
@@ -704,7 +709,7 @@ function renderBrowsingHistory() {
     return;
   }
   container.innerHTML = items.slice(0, 6).map(item => `
-    <div class="history-card" onclick="openQuickView('${item.id}')">
+    <div class="history-card" onclick="goToProduct('${item.id}')">
       <div class="history-thumb"><img src="${item.image}" alt="" loading="lazy" /></div>
       <div style="font-size: 0.8rem; font-weight: 700; margin-bottom: 2px;">${item.title}</div>
       <div style="font-size: 0.82rem; font-weight: 800; color: var(--brand-primary);">${formatINR(item.price)}</div>
@@ -1262,7 +1267,7 @@ function renderSearchDropdown(query) {
         <span class="search-scope-chip">in ${scopeLabel} · ${matches.length}</span>
       </div>
       ${matches.map(m => `
-        <div class="search-item" onclick="openQuickView('${m.id}'); searchDropdown.classList.remove('open');">
+        <div class="search-item" onclick="goToProduct('${m.id}'); searchDropdown.classList.remove('open');">
           <div class="search-item-thumb"><img src="${m.image}" alt="" /></div>
           <div class="search-item-info">
             <div class="search-item-title">${m.title}</div>
@@ -1325,6 +1330,9 @@ function openQuickView(productId) {
             ${state.wishlist.includes(p.id) ? '♥ Saved' : '♡ Wishlist'}
           </button>
         </div>
+        <a href="product.html?id=${encodeURIComponent(p.id)}" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 0.82rem; font-weight: 800; color: var(--brand-primary);">
+          View full details →
+        </a>
       </div>
     </div>
   `;

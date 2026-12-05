@@ -754,7 +754,7 @@
 
     if (action === 'view') {
       event.preventDefault();
-      if (typeof openQuickView === 'function' && id) openQuickView(id);
+      if (typeof goToProduct === 'function' && id) goToProduct(id);
       return;
     }
     if (action === 'dec') { event.preventDefault(); changeQty(id, -1); return; }

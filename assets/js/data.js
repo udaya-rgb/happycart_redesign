@@ -874,3 +874,297 @@ const PRODUCT_SWATCHES = {
   'vitamin-c-serum': ['#fdf2f8', '#f9a8d4', '#f59e0b'],
   'electric-toothbrush': ['#f8fafc', '#ec4899', '#3b82f6']
 };
+
+// =========================================================================
+// PRODUCT DETAIL OVERRIDES — curated copy for the full product page.
+// Products missing here get rich, category-aware details generated in
+// product.js so every catalogue item has a complete PDP.
+// =========================================================================
+const PRODUCT_DETAILS = {
+  'earbuds-anc': {
+    brand: 'HappyCart Audio',
+    model: 'HC Buds Pro ANC',
+    badge: 'Best Seller',
+    description: 'Silence the commute, not your playlist. The HC Buds Pro pair 12mm dynamic drivers with adaptive noise cancellation up to 45dB, so music stays pure even in the loudest places. A pocket-sized case delivers 40 hours of total playtime with fast USB-C charging.',
+    specs: {
+      'Form Factor': 'In-ear, true wireless',
+      'Driver': '12mm dynamic drivers',
+      'Noise Cancellation': 'Adaptive ANC up to 45dB',
+      'Battery Life': '8 hrs buds + 32 hrs case (40 hrs total)',
+      'Fast Charging': '10 mins = 3 hrs playback',
+      'Connectivity': 'Bluetooth 5.4, dual-device multipoint',
+      'Water Resistance': 'IPX5 sweat resistant',
+      'Microphones': '6-mic clear-call array',
+      'Compatibility': 'iOS, Android, Windows, macOS'
+    },
+    variants: ['Midnight Black', 'Cloud White', 'Cobalt Blue'],
+    warranty: '1 Year Manufacturer Warranty',
+    boxContents: ['Wireless Earbuds', 'Charging Case', 'USB-C Cable', '3 Ear Tips (S/M/L)', 'Quick Start Guide'],
+    seller: { name: 'HappyCart Retail', rating: 4.6, orders: '48k+' }
+  },
+  'smartwatch-bt': {
+    brand: 'HappyCart Wear',
+    model: 'HC Watch Ultra BT',
+    badge: 'Trending',
+    description: 'A 1.96" always-on AMOLED display keeps every stat glanceable, while single-chip BT calling keeps you connected without your phone. Track 100+ sports modes, SpO2, heart rate and sleep, then let the 24/7 health engine turn data into daily insights.',
+    specs: {
+      'Display': '1.96" AMOLED, always-on, 600 nits',
+      'Calling': 'Single-chip Bluetooth calling',
+      'Health Tracking': 'SpO2, heart rate, sleep, stress',
+      'Sports Modes': '100+ with auto detection',
+      'Battery Life': 'Up to 7 days typical use',
+      'Water Resistance': 'IP68 splash and dust proof',
+      'Connectivity': 'Bluetooth 5.3',
+      'Compatibility': 'Android 8+ and iOS 12+'
+    },
+    variants: ['Obsidian Black', 'Arctic Silver', 'Crimson Red'],
+    warranty: '1 Year Manufacturer Warranty',
+    boxContents: ['Smartwatch', 'Magnetic Charger', 'Extra Strap', 'User Manual'],
+    seller: { name: 'HappyCart Wear', rating: 4.5, orders: '31k+' }
+  },
+  'laptop-14-i5': {
+    brand: 'HappyCart Computing',
+    model: 'Aero 14 i5',
+    badge: 'Creator Pick',
+    description: 'A featherlight 1.38kg aluminium chassis with a 14" Full HD+ anti-glare IPS display, built for spreadsheets, code and creative work alike. 13th Gen Core i5, 16GB LPDDR5 and a 512GB NVMe SSD keep everything instant.',
+    specs: {
+      'Processor': '13th Gen Intel Core i5',
+      'Memory': '16GB LPDDR5',
+      'Storage': '512GB NVMe SSD',
+      'Display': '14" Full HD+ anti-glare IPS',
+      'Graphics': 'Intel Iris Xe',
+      'Battery Life': 'Up to 12 hours',
+      'Weight': '1.38 kg',
+      'Operating System': 'Windows 11 Home',
+      'Ports': '2x USB-C, 2x USB-A, HDMI, 3.5mm'
+    },
+    variants: ['Space Grey', 'Moon Silver'],
+    warranty: '1 Year Onsite Warranty',
+    boxContents: ['Laptop', '65W USB-C Adapter', 'Power Cable', 'Quick Start Guide'],
+    seller: { name: 'HappyCart Computing', rating: 4.7, orders: '9k+' }
+  },
+  'mirrorless-camera': {
+    brand: 'HappyCart Imaging',
+    model: 'HC Alpha 24C',
+    badge: 'Pro Pick',
+    description: 'A 24.2MP APS-C Exmor sensor and 4K 60fps 10-bit recording make the HC Alpha 24C a cinematic all-rounder. Real-time Eye AF and a vari-angle LCD keep portraits and vlogs sharp from any angle.',
+    specs: {
+      'Sensor': '24.2MP APS-C Exmor CMOS',
+      'Video': '4K 60fps 10-bit recording',
+      'Autofocus': 'Real-time Eye and subject AF',
+      'Lens Mount': 'HC E-mount',
+      'ISO Range': '100 – 51,200',
+      'Stabilisation': '5-axis in-body image stabilisation',
+      'Display': '3" vari-angle touch LCD',
+      'Connectivity': 'Wi-Fi and Bluetooth',
+      'Weight': '506 g with battery'
+    },
+    variants: ['Black', 'Graphite'],
+    warranty: '2 Year Manufacturer Warranty',
+    boxContents: ['Camera Body', 'Battery', 'USB-C Cable', 'Strap', 'Body Cap', 'User Manual'],
+    seller: { name: 'HappyCart Imaging', rating: 4.8, orders: '3k+' }
+  },
+  'gaming-headset': {
+    brand: 'HappyCart Gaming',
+    model: 'HC Strike 7.1',
+    badge: 'Gamer Favourite',
+    description: 'Virtual 7.1 spatial audio puts every footstep exactly where it should be. Dynamic RGB earcup rings and a detachable noise-isolating boom mic make the Strike 7.1 ready for marathon sessions on PC, console and mobile.',
+    specs: {
+      'Audio': 'Virtual 7.1 spatial surround',
+      'Drivers': '50mm neodymium',
+      'Microphone': 'Detachable noise-isolating boom mic',
+      'Lighting': 'Dynamic RGB breathing rings',
+      'Connectivity': 'USB and 3.5mm',
+      'Compatibility': 'PC, PS5, Xbox, Switch, mobile',
+      'Weight': '298 g',
+      'Cable': '2.2m braided'
+    },
+    variants: ['Carbon Black', 'Neon Blue'],
+    warranty: '1 Year Manufacturer Warranty',
+    boxContents: ['Gaming Headset', 'Detachable Mic', 'USB Adapter', '3.5mm Cable', 'Guide'],
+    seller: { name: 'HappyCart Gaming', rating: 4.5, orders: '22k+' }
+  },
+  'portable-speaker-20w': {
+    brand: 'HappyCart Audio',
+    model: 'HC Boom 20W',
+    badge: 'Party Ready',
+    description: 'A 20W racetrack driver with dual bass radiators delivers room-filling sound in a rugged, IP67 body. Bluetooth 5.3 and PartyBoost stereo pairing let you build a bigger wall of sound anywhere.',
+    specs: {
+      'Output': '20W RMS',
+      'Drivers': 'Racetrack driver + dual bass radiators',
+      'Waterproof Rating': 'IP67 dust and waterproof',
+      'Battery Life': 'Up to 16 hours',
+      'Connectivity': 'Bluetooth 5.3, PartyBoost pairing',
+      'Charging': 'USB-C fast charge',
+      'Weight': '590 g',
+      'Material': 'Rugged woven fabric'
+    },
+    variants: ['Charcoal Black', 'Cobalt Blue', 'Sunset Orange'],
+    warranty: '1 Year Manufacturer Warranty',
+    boxContents: ['Speaker', 'USB-C Cable', 'Carry Strap', 'Quick Start Guide'],
+    seller: { name: 'HappyCart Audio', rating: 4.7, orders: '18k+' }
+  },
+  'iphone-17-pro-shop': {
+    brand: 'Apple',
+    model: 'iPhone 17 Pro · 256GB',
+    badge: 'New Launch',
+    description: 'The iPhone 17 Pro pairs the A19 Pro chip with a 48MP Pro camera system and a lightweight titanium frame. Ceramic Shield, pro-grade video and all-day battery make it the most capable iPhone yet.',
+    specs: {
+      'Display': '6.3" Super Retina XDR ProMotion',
+      'Processor': 'A19 Pro chip, 6-core GPU',
+      'Storage': '256GB',
+      'Rear Camera': '48MP Pro camera system',
+      'Front Camera': '24MP TrueDepth',
+      'Battery': 'Up to 27 hours video playback',
+      'Build': 'Titanium frame with Ceramic Shield',
+      'Connectivity': '5G, Wi-Fi 7, USB-C',
+      'Water Resistance': 'IP68'
+    },
+    variants: ['Titanium Blue', 'Titanium Black', 'Titanium White'],
+    warranty: '1 Year Apple Warranty',
+    boxContents: ['iPhone 17 Pro', 'USB-C Cable', 'Documentation'],
+    seller: { name: 'HappyCart Retail', rating: 4.8, orders: '64k+' }
+  },
+  'macbook-pro-m4': {
+    brand: 'Apple',
+    model: 'MacBook Pro 14" M4',
+    badge: 'Creator Flagship',
+    description: 'Apple M4 brings desktop-class power to a 14" Liquid Retina XDR display. With 16GB unified memory, a 512GB SSD and up to 22 hours of battery life, it is built for creators who move fast.',
+    specs: {
+      'Chip': 'Apple M4, 10-core CPU',
+      'Memory': '16GB unified memory',
+      'Storage': '512GB SSD',
+      'Display': '14.2" Liquid Retina XDR',
+      'Graphics': '10-core GPU',
+      'Battery Life': 'Up to 22 hours',
+      'Ports': '3x Thunderbolt 4, HDMI, SDXC, MagSafe 3',
+      'Weight': '1.55 kg',
+      'Operating System': 'macOS'
+    },
+    variants: ['Space Black', 'Silver'],
+    warranty: '1 Year Apple Warranty',
+    boxContents: ['MacBook Pro', '70W USB-C Adapter', 'USB-C to MagSafe 3 Cable'],
+    seller: { name: 'HappyCart Retail', rating: 4.9, orders: '12k+' }
+  },
+  'sony-studio-headphones': {
+    brand: 'Sony',
+    model: 'WH-Studio ANC',
+    badge: 'Audiophile Choice',
+    description: 'Industry-leading noise cancellation meets Hi-Res Audio in a headphone built for long listening. Forty hours of battery, quick charge and multipoint pairing keep the world on mute and the music on.',
+    specs: {
+      'Type': 'Over-ear, wireless',
+      'Noise Cancellation': 'Industry-leading ANC',
+      'Battery Life': 'Up to 40 hours',
+      'Quick Charge': '10 mins = 5 hours',
+      'Audio': 'Hi-Res Audio certified',
+      'Connectivity': 'Bluetooth 5.2 multipoint',
+      'Codecs': 'LDAC, AAC, SBC',
+      'Weight': '254 g'
+    },
+    variants: ['Midnight Black', 'Platinum Silver'],
+    warranty: '1 Year Sony Warranty',
+    boxContents: ['Headphones', 'Carry Case', 'USB-C Cable', '3.5mm Cable', 'Manual'],
+    seller: { name: 'Sony Official Store', rating: 4.8, orders: '27k+' }
+  },
+  'air-fryer-45l': {
+    brand: 'HappyCart Kitchen',
+    model: 'HC Crisp 4.5L',
+    badge: 'Kitchen Star',
+    description: 'Crisp fries, roast veggies and reheat leftovers with up to 90% less oil. The 4.5L basket, 8 one-touch presets and a dishwasher-safe non-stick tray make everyday cooking effortless.',
+    specs: {
+      'Capacity': '4.5 litres',
+      'Power': '1500W',
+      'Presets': '8 one-touch programs',
+      'Temperature Range': '80°C – 200°C',
+      'Timer': '60-minute auto shut-off',
+      'Basket': 'Dishwasher-safe non-stick',
+      'Material': 'BPA-free food-grade plastic',
+      'Dimensions': '32 x 27 x 33 cm'
+    },
+    variants: ['Matte Black', 'Cloud White'],
+    warranty: '2 Year Manufacturer Warranty',
+    boxContents: ['Air Fryer', 'Non-stick Basket', 'Crisper Rack', 'Recipe Guide'],
+    seller: { name: 'HappyCart Kitchen', rating: 4.8, orders: '35k+' }
+  },
+  'espresso-maker': {
+    brand: 'HappyCart Kitchen',
+    model: 'HC Barista 15',
+    badge: 'Cafe at Home',
+    description: 'A 15-bar Italian pump pulls rich crema from your favourite beans, while the 360° steam wand textures milk for cappuccinos and lattes. The 1.5L removable tank makes refills and cleaning simple.',
+    specs: {
+      'Pressure': '15-bar Italian pump',
+      'Milk Frother': '360° swivel steam wand',
+      'Water Tank': '1.5L removable',
+      'Portafilter': '54mm pressurised',
+      'Cup Warmer': 'Top-plate warmer',
+      'Power': '1350W',
+      'Material': 'Brushed stainless steel',
+      'Dimensions': '31 x 24 x 30 cm'
+    },
+    variants: ['Stainless Steel', 'Matte Black'],
+    warranty: '2 Year Manufacturer Warranty',
+    boxContents: ['Espresso Maker', 'Portafilter', 'Single & Double Baskets', 'Tamper', 'Measuring Scoop'],
+    seller: { name: 'HappyCart Kitchen', rating: 4.7, orders: '8k+' }
+  },
+  'air-purifier-hepa': {
+    brand: 'HappyCart Home',
+    model: 'HC PureAir H13',
+    badge: 'Breathe Easy',
+    description: 'True HEPA H13 filtration captures 99.97% of allergens, dust and smoke across 450 sq.ft. A real-time PM2.5 sensor colour ring and whisper-quiet 22dB sleep mode keep your air clean, quietly.',
+    specs: {
+      'Filtration': 'True HEPA H13 + activated carbon',
+      'Coverage': 'Up to 450 sq.ft (42 m²)',
+      'Particle Removal': '99.97% at 0.3 microns',
+      'CADR': '360 m³/h',
+      'Noise Level': '22dB sleep mode',
+      'Sensor': 'Real-time PM2.5 laser sensor',
+      'Filter Life': 'Up to 12 months',
+      'Power': '45W'
+    },
+    variants: ['Cloud White', 'Graphite'],
+    warranty: '2 Year Manufacturer Warranty',
+    boxContents: ['Air Purifier', 'HEPA Filter', 'Power Cable', 'User Manual'],
+    seller: { name: 'HappyCart Home', rating: 4.7, orders: '6k+' }
+  },
+  'vitamin-c-serum': {
+    brand: 'HappyCart Beauty',
+    model: 'Glow 15% Vitamin C',
+    badge: 'Glow Edit',
+    description: 'A stabilised 15% L-Ascorbic Acid serum with ferulic acid brightens dark spots, boosts collagen and defends against free radicals. Fragrance-free, non-comedogenic and dermatologist tested for daily glow.',
+    specs: {
+      'Volume': '30 ml',
+      'Key Ingredient': '15% L-Ascorbic Acid',
+      'Supporting Actives': 'Ferulic Acid, Vitamin E',
+      'Skin Type': 'All skin types',
+      'Texture': 'Lightweight, fast-absorbing',
+      'Usage': '3–4 drops every morning',
+      'Free From': 'Fragrance, parabens, sulphates',
+      'Shelf Life': '12 months after opening'
+    },
+    variants: ['30ml', '50ml'],
+    warranty: 'Dermatologist Tested',
+    boxContents: ['Vitamin C Serum', 'Dropper', 'Usage Guide'],
+    seller: { name: 'HappyCart Beauty', rating: 4.7, orders: '42k+' }
+  },
+  'electric-toothbrush': {
+    brand: 'HappyCart Care',
+    model: 'Sonic Pro 42K',
+    badge: 'Daily Essential',
+    description: '42,000 micro-brushes per minute power through plaque while the QuadPacer timer guides a full two-minute clean. Five modes and a 60-day battery make healthy habits effortless.',
+    specs: {
+      'Brush Speed': '42,000 strokes/min',
+      'Modes': '5 brushing modes',
+      'Timer': 'Smart 2-minute QuadPacer',
+      'Battery Life': 'Up to 60 days',
+      'Charging': 'USB-C fast charge',
+      'Water Resistance': 'IPX7',
+      'Heads Included': '4 DuPont replacement heads',
+      'Material': 'BPA-free ABS'
+    },
+    variants: ['Cloud White', 'Blush Pink', 'Sky Blue'],
+    warranty: '1 Year Manufacturer Warranty',
+    boxContents: ['Electric Toothbrush', '4 Brush Heads', 'USB-C Charger', 'Travel Case'],
+    seller: { name: 'HappyCart Care', rating: 4.8, orders: '28k+' }
+  }
+};
+

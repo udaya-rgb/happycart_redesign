@@ -167,10 +167,10 @@
 
         <button class="bs-mobile-add" type="button" onclick="addToCart('${product.id}')" aria-label="Add ${escapeHtml(product.title)} to Cart">+</button>
 
-        <button class="bs-visual ${isIllustration ? 'is-illustration' : ''}" type="button" onclick="openQuickView('${product.id}')" aria-label="Quick view ${escapeHtml(product.title)}">
+        <div class="bs-visual ${isIllustration ? 'is-illustration' : ''}" role="button" tabindex="0" onclick="goToProduct('${product.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToProduct('${product.id}');}" aria-label="View ${escapeHtml(product.title)}">
           <img src="${product.image}" alt="${escapeHtml(product.title)}" loading="lazy" />
-          <span class="quick-view-pill">Quick View</span>
-        </button>
+          <button type="button" class="quick-view-pill" onclick="event.stopPropagation(); openQuickView('${product.id}')">Quick View</button>
+        </div>
 
         <div class="bs-deal-row">
           <span class="bs-deal-tag">-${product.discount}%</span>
@@ -183,7 +183,7 @@
             <strong>${product.rating}</strong>
             <span>(${product.reviews})</span>
           </div>
-          <h3 class="bs-title" onclick="openQuickView('${product.id}')">${escapeHtml(product.title)}</h3>
+          <h3 class="bs-title" onclick="goToProduct('${product.id}')">${escapeHtml(product.title)}</h3>
           <p class="bs-subtitle">${escapeHtml(product.subtitle)}</p>
         </div>
 
@@ -439,7 +439,7 @@
       topWeek.innerHTML = `
         <div class="shop-rail-head"><span>Top 5 this week</span><strong>All departments</strong></div>
         ${topProducts.map((product, index) => `
-          <button class="shop-top-item" type="button" onclick="openQuickView('${product.id}')">
+          <button class="shop-top-item" type="button" onclick="goToProduct('${product.id}')">
             <span class="shop-top-rank">${index + 1}</span>
             <span class="shop-top-thumb"><img src="${product.image}" alt="" loading="lazy" /></span>
             <span class="shop-top-copy"><strong>${escapeHtml(product.title)}</strong><small>★ ${product.rating} · ${formatINR(product.price)}</small></span>
