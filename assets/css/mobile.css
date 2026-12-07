@@ -278,204 +278,51 @@
   }
 
   /* ------------------------------------------------------------------------
-     HERO DEAL MOSAIC — three independent auto-carousels
+     HERO BANNER CAROUSEL — 1-up compact image banners
      ------------------------------------------------------------------------ */
-  .hero-section {
+  .banner-hero-section {
     padding-top: 10px;
+    padding-bottom: 24px;
   }
 
-  .hero-mosaic {
-    border-radius: 20px;
+  .banner-carousel {
+    height: clamp(150px, 44vw, 210px);
   }
 
-  .hero-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    gap: 10px;
-    min-height: 0;
-  }
-
-  .hero-carousel {
+  .banner-viewport {
     border-radius: 18px;
   }
 
-  .hero-feature-carousel {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 224px;
-  }
-
-  .hero-row-top-carousel {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .hero-row-bottom-carousel {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .hero-track {
+  .banner-track {
     gap: 10px;
   }
 
-  .hero-feature {
-    min-height: 224px;
-    padding: 22px 20px;
+  .banner-slide {
+    flex-basis: 100%;
     border-radius: 18px;
   }
 
-  .hero-feature-copy {
-    max-width: 74%;
-  }
-
-  .hero-eyebrow {
-    margin-bottom: 10px;
-    padding: 4px 10px;
-    font-size: 0.62rem;
-  }
-
-  .hero-feature-title {
-    margin-bottom: 8px;
-    font-size: clamp(1.5rem, 7vw, 2rem);
-  }
-
-  .hero-feature-sub {
-    margin-bottom: 14px;
-    font-size: 0.8rem;
-  }
-
-  .btn-hero-primary {
-    padding: 11px 20px;
-    font-size: 0.86rem;
-  }
-
-  .hero-feature .btn-hero-primary {
-    padding: 10px 18px;
-    font-size: 0.82rem;
-  }
-
-  .hero-coupon {
-    padding: 6px 9px;
-    font-size: 0.66rem;
-  }
-
-  .hero-collage-1 {
-    width: 44%;
-    top: 6%;
-    right: -10%;
-  }
-
-  .hero-collage-2,
-  .hero-collage-4 {
-    display: none;
-  }
-
-  .hero-collage-3 {
-    width: 40%;
-    top: 34%;
-    right: -4%;
-  }
-
-  .hero-feature-collage {
-    left: auto;
-    width: 100%;
-  }
-
-  .hero-row-top-carousel .hero-tile {
-    flex: 0 0 calc((100% - 10px) / 2);
-    min-height: 116px;
-  }
-
-  .hero-row-bottom-carousel .hero-tile {
-    flex: 0 0 calc((100% - 10px) / 2);
-    min-height: 106px;
-  }
-
-  .hero-tile {
-    padding: 12px;
-    border-radius: 15px;
-  }
-
-  .hero-tile-kicker {
-    font-size: 0.6rem;
-  }
-
-  .hero-tile-title {
-    font-size: 0.8rem;
-  }
-
-  .hero-row-bottom-carousel .hero-tile-title {
-    font-size: 0.76rem;
-  }
-
-  .hero-tile-cta {
-    padding-top: 5px;
-    font-size: 0.66rem;
-  }
-
-  .hero-tile--panel .hero-tile-cta {
-    display: none;
-  }
-
-  .hero-tile-icons {
-    right: 7%;
-    bottom: 7%;
-    gap: 4px;
-  }
-
-  .hero-tile-icons img {
+  .banner-nav {
     width: 36px;
+    height: 36px;
+    margin-top: -18px;
   }
 
-  .hero-tile-icons img:nth-child(2) {
-    width: 44px;
+  .banner-nav--prev {
+    left: 8px;
   }
 
-  .hero-tile-panel {
-    right: 6%;
-    bottom: 6%;
-    width: 54%;
-    height: 48%;
-    border-radius: 9px;
+  .banner-nav--next {
+    right: 8px;
   }
 
-  .hero-autoplay-toggle {
-    margin: 8px;
-    width: 34px;
-    height: 34px;
+  .banner-dots {
+    margin-top: 12px;
+    gap: 6px;
   }
 
-  @media (max-width: 420px) {
-    .hero-feature-carousel {
-      min-height: 212px;
-    }
-
-    .hero-feature {
-      min-height: 212px;
-      padding: 20px 18px;
-    }
-
-    .hero-feature-copy {
-      max-width: 80%;
-    }
-
-    .hero-feature-sub {
-      font-size: 0.74rem;
-    }
-
-    .hero-row-top-carousel .hero-tile {
-      min-height: 108px;
-    }
-
-    .hero-row-bottom-carousel .hero-tile {
-      min-height: 100px;
-    }
-
-    .hero-tile-panel {
-      width: 50%;
-      height: 44%;
-    }
+  .banner-dot.is-active {
+    width: 22px;
   }
 
 /* ------------------------------------------------------------------------

@@ -67,32 +67,37 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 // =========================================================================
-// E. HERO DEAL MOSAIC — three independent auto-advancing carousels
+// E. HERO BANNER CAROUSEL — image-only infinite carousel
 // =========================================================================
-const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const heroCarouselRoots = Array.from(document.querySelectorAll('.hero-carousel'));
-const heroAutoplayToggle = document.getElementById('heroAutoplayToggle');
-const heroCarousels = [];
-let heroUserPaused = false;
+const bannerReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const bannerCarouselRoots = Array.from(document.querySelectorAll('.banner-carousel'));
+const bannerCarousels = [];
 
-function createHeroCarousel(root, initialDelay = 0) {
+function initBannerCarousel(root) {
   if (!root) return null;
 
-  const track = root.querySelector('.hero-track');
+  const track = root.querySelector('.banner-track');
+  const viewport = root.querySelector('.banner-viewport') || root;
   if (!track) return null;
 
-  const originals = Array.from(track.children);
+  const dotsWrap = root.querySelector('.banner-dots');
+  const prevBtn = root.querySelector('.banner-nav--prev');
+  const nextBtn = root.querySelector('.banner-nav--next');
+
+  const originals = Array.from(track.children).filter((el) => el.classList.contains('banner-slide'));
   const totalOriginal = originals.length;
   if (totalOriginal < 2) return null;
 
-  const interval = Number(root.dataset.interval) || 5000;
+  const interval = Math.max(1000, Number(root.dataset.interval) || 3000);
 
   let clones = [];
   let index = 0;
   let step = 0;
   let visible = 1;
   let timer = null;
+  let lockTimer = null;
   let resizeTimer = null;
+  let advanceLock = false;
   let hoverPaused = false;
   let focusPaused = false;
   let dragging = false;
@@ -116,7 +121,7 @@ function createHeroCarousel(root, initialDelay = 0) {
     const gap = getGap();
     step = firstRect.width + gap;
     if (!step) return;
-    const width = root.clientWidth;
+    const width = viewport.clientWidth;
     visible = Math.max(1, Math.min(totalOriginal, Math.round((width + gap) / step)));
   }
 
@@ -130,7 +135,7 @@ function createHeroCarousel(root, initialDelay = 0) {
     const count = Math.min(visible, totalOriginal);
     for (let i = 0; i < count; i += 1) {
       const clone = originals[i].cloneNode(true);
-      clone.classList.add('hero-clone');
+      clone.classList.add('banner-clone');
       clone.setAttribute('aria-hidden', 'true');
       clone.setAttribute('inert', '');
       track.appendChild(clone);
@@ -139,7 +144,7 @@ function createHeroCarousel(root, initialDelay = 0) {
   }
 
   function setTransition(enabled) {
-    track.style.transition = enabled && !heroReducedMotion.matches ? '' : 'none';
+    track.style.transition = enabled ? '' : 'none';
   }
 
   function setTransform(value, withTransition) {
@@ -157,67 +162,161 @@ function createHeroCarousel(root, initialDelay = 0) {
     // Force a reflow so the next transition starts from the reset position.
     void track.offsetWidth;
     setTransition(true);
+    updateDots();
   }
 
-  function shouldPause() {
+  function clearLock() {
+    clearTimeout(lockTimer);
+    lockTimer = null;
+    advanceLock = false;
+  }
+
+  function settle() {
+    if (index >= totalOriginal) {
+      index %= totalOriginal;
+      setTransform(-index * step, false);
+      // Force a reflow before re-enabling the transition.
+      void track.offsetWidth;
+      setTransition(true);
+    }
+    updateDots();
+  }
+
+  function lockAdvance() {
+    clearTimeout(lockTimer);
+    advanceLock = true;
+    lockTimer = setTimeout(() => {
+      advanceLock = false;
+      settle();
+    }, bannerReducedMotion.matches ? 60 : 900);
+  }
+
+  function isAutoplayBlocked() {
     return (
       userPaused ||
       hoverPaused ||
       focusPaused ||
       dragging ||
       document.hidden ||
-      heroReducedMotion.matches
+      bannerReducedMotion.matches
     );
   }
 
   function stopTimer() {
     if (timer !== null) {
       clearInterval(timer);
-      clearTimeout(timer);
       timer = null;
     }
   }
 
-  function startTimer(delay = 0) {
+  function startTimer() {
     stopTimer();
-    if (shouldPause()) return;
-
-    if (delay > 0) {
-      timer = setTimeout(() => {
-        timer = null;
-        if (!shouldPause()) {
-          timer = setInterval(next, interval);
-        }
-      }, delay);
-    } else {
-      timer = setInterval(next, interval);
-    }
+    if (isAutoplayBlocked()) return;
+    timer = setInterval(() => next(false), interval);
   }
 
-  function syncTimer(delay = 0) {
-    if (shouldPause()) {
-      stopTimer();
-    } else {
-      startTimer(delay);
-    }
+  function syncTimer() {
+    stopTimer();
+    if (!isAutoplayBlocked()) startTimer();
   }
 
-  function afterAdvance() {
-    if (index >= totalOriginal && heroReducedMotion.matches) {
-      resetToStart();
-    }
+  function settleIfLocked() {
+    if (!advanceLock) return;
+    clearTimeout(lockTimer);
+    lockTimer = null;
+    advanceLock = false;
+    settle();
   }
 
-  function next() {
-    if (shouldPause()) return;
+  function next(force = false) {
+    if (force) {
+      settleIfLocked();
+    } else if (advanceLock || isAutoplayBlocked()) {
+      return;
+    }
     index += 1;
     applyIndex(true);
-    afterAdvance();
+    updateDots();
+    lockAdvance();
+  }
+
+  function prev(force = false) {
+    if (force) {
+      settleIfLocked();
+    } else if (advanceLock || isAutoplayBlocked()) {
+      return;
+    }
+    if (index <= 0) {
+      setTransform(-totalOriginal * step, false);
+      void track.offsetWidth;
+      index = totalOriginal - 1;
+    } else {
+      index -= 1;
+    }
+    applyIndex(true);
+    updateDots();
+    lockAdvance();
+  }
+
+  function goTo(target) {
+    if (target < 0 || target >= totalOriginal) return;
+    clearLock();
+    if (index >= totalOriginal) {
+      index %= totalOriginal;
+      setTransform(-index * step, false);
+      void track.offsetWidth;
+    }
+    index = target;
+    applyIndex(true);
+    updateDots();
+    syncTimer();
+  }
+
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < totalOriginal; i += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'banner-dot';
+      dot.setAttribute('aria-label', `Go to banner ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    }
+    updateDots();
+  }
+
+  function updateDots() {
+    if (!dotsWrap) return;
+    const active = ((index % totalOriginal) + totalOriginal) % totalOriginal;
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      const on = i === active;
+      dot.classList.toggle('is-active', on);
+      if (on) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
+    });
   }
 
   function onTransitionEnd(event) {
     if (event.target !== track || event.propertyName !== 'transform') return;
-    if (index >= totalOriginal) resetToStart();
+    clearTimeout(lockTimer);
+    advanceLock = false;
+    settle();
+  }
+
+  function attachDragListeners() {
+    document.addEventListener('pointermove', onPointerMove, { passive: false });
+    document.addEventListener('pointerup', endPointer);
+    document.addEventListener('pointercancel', endPointer);
+  }
+
+  function detachDragListeners() {
+    document.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointerup', endPointer);
+    document.removeEventListener('pointercancel', endPointer);
   }
 
   function onPointerDown(event) {
@@ -230,6 +329,8 @@ function createHeroCarousel(root, initialDelay = 0) {
     pointerStartY = event.clientY;
 
     // Settle any in-flight transition before dragging.
+    clearLock();
+    if (index >= totalOriginal) index %= totalOriginal;
     setTransition(false);
     track.style.transform = `translate3d(${-index * step}px, 0, 0)`;
     void track.offsetWidth;
@@ -237,14 +338,7 @@ function createHeroCarousel(root, initialDelay = 0) {
 
     dragging = true;
     syncTimer();
-
-    if (root.setPointerCapture) {
-      try {
-        root.setPointerCapture(event.pointerId);
-      } catch (err) {
-        // Ignore capture failures.
-      }
-    }
+    attachDragListeners();
   }
 
   function onPointerMove(event) {
@@ -259,6 +353,7 @@ function createHeroCarousel(root, initialDelay = 0) {
       if (Math.abs(dy) > Math.abs(dx)) {
         pointerActive = false;
         dragging = false;
+        detachDragListeners();
         setTransition(true);
         applyIndex(false);
         syncTimer();
@@ -279,14 +374,7 @@ function createHeroCarousel(root, initialDelay = 0) {
 
     pointerActive = false;
     dragging = false;
-
-    if (root.releasePointerCapture) {
-      try {
-        root.releasePointerCapture(event.pointerId);
-      } catch (err) {
-        // Ignore release failures.
-      }
-    }
+    detachDragListeners();
 
     if (pointerMoved) {
       suppressClick = true;
@@ -294,7 +382,7 @@ function createHeroCarousel(root, initialDelay = 0) {
         suppressClick = false;
       }, 400);
 
-      // A drag can focus a tile; drop that focus so autoplay can resume.
+      // A drag can focus a slide; drop that focus so autoplay can resume.
       if (document.activeElement && root.contains(document.activeElement)) {
         document.activeElement.blur();
       }
@@ -307,7 +395,8 @@ function createHeroCarousel(root, initialDelay = 0) {
       }
 
       applyIndex(true);
-      afterAdvance();
+      updateDots();
+      if (index >= totalOriginal) lockAdvance();
     } else {
       setTransition(true);
       applyIndex(false);
@@ -335,8 +424,17 @@ function createHeroCarousel(root, initialDelay = 0) {
     syncTimer();
   }
 
-  function onFocusIn() {
-    focusPaused = true;
+  function onFocusIn(event) {
+    const target = event.target;
+    let keyboardFocus = true;
+    if (target && typeof target.matches === 'function') {
+      try {
+        keyboardFocus = target.matches(':focus-visible');
+      } catch (err) {
+        keyboardFocus = true;
+      }
+    }
+    focusPaused = keyboardFocus;
     syncTimer();
   }
 
@@ -352,7 +450,7 @@ function createHeroCarousel(root, initialDelay = 0) {
   }
 
   function onReducedMotionChange() {
-    if (heroReducedMotion.matches) resetToStart();
+    if (bannerReducedMotion.matches) resetToStart();
     syncTimer();
   }
 
@@ -368,6 +466,10 @@ function createHeroCarousel(root, initialDelay = 0) {
       addClones();
       resetToStart();
       syncTimer();
+    } else {
+      // Re-apply the current offset with the freshly measured step.
+      applyIndex(false);
+      setTransition(true);
     }
   }
 
@@ -384,6 +486,7 @@ function createHeroCarousel(root, initialDelay = 0) {
 
   function destroy() {
     stopTimer();
+    clearTimeout(lockTimer);
     clearTimeout(resizeTimer);
     removeClones();
   }
@@ -392,53 +495,36 @@ function createHeroCarousel(root, initialDelay = 0) {
   if (!step) return null;
 
   addClones();
+  buildDots();
   resetToStart();
-  syncTimer(initialDelay);
+  syncTimer();
 
   track.addEventListener('transitionend', onTransitionEnd);
-  root.addEventListener('pointerdown', onPointerDown);
-  root.addEventListener('pointermove', onPointerMove, { passive: false });
-  root.addEventListener('pointerup', endPointer);
-  root.addEventListener('pointercancel', endPointer);
+  viewport.addEventListener('pointerdown', onPointerDown);
   root.addEventListener('click', onClickCapture, true);
   root.addEventListener('pointerenter', onPointerEnter);
   root.addEventListener('pointerleave', onPointerLeave);
   root.addEventListener('focusin', onFocusIn);
   root.addEventListener('focusout', onFocusOut);
+  root.addEventListener('dragstart', (event) => event.preventDefault());
   document.addEventListener('visibilitychange', onVisibilityChange);
   window.addEventListener('resize', requestResize);
 
-  if (heroReducedMotion.addEventListener) {
-    heroReducedMotion.addEventListener('change', onReducedMotionChange);
+  if (bannerReducedMotion.addEventListener) {
+    bannerReducedMotion.addEventListener('change', onReducedMotionChange);
   }
 
-  return { root, track, setUserPaused, destroy };
+  if (prevBtn) prevBtn.addEventListener('click', () => prev(true));
+  if (nextBtn) nextBtn.addEventListener('click', () => next(true));
+
+  return { root, track, next: () => next(true), prev: () => prev(true), goTo, setUserPaused, destroy };
 }
 
-heroCarouselRoots.forEach((root) => {
-  const initialDelay = root.classList.contains('hero-row-bottom-carousel') ? 1200 : 0;
-  const carousel = createHeroCarousel(root, initialDelay);
-  if (carousel) heroCarousels.push(carousel);
+bannerCarouselRoots.forEach((root) => {
+  const carousel = initBannerCarousel(root);
+  if (carousel) bannerCarousels.push(carousel);
 });
 
-if (heroAutoplayToggle && heroCarousels.length > 0) {
-  const setHeroAutoplayPaused = (paused) => {
-    heroUserPaused = paused;
-    heroAutoplayToggle.classList.toggle('is-paused', paused);
-    heroAutoplayToggle.setAttribute('aria-pressed', String(paused));
-    heroAutoplayToggle.setAttribute(
-      'aria-label',
-      paused ? 'Resume featured offers autoplay' : 'Pause featured offers autoplay'
-    );
-    heroCarousels.forEach((carousel) => carousel.setUserPaused(paused));
-  };
-
-  heroAutoplayToggle.addEventListener('click', () => {
-    setHeroAutoplayPaused(!heroUserPaused);
-  });
-
-  setHeroAutoplayPaused(false);
-}
 
 // =========================================================================
 // F. RENDER CATEGORY STRIP & PRODUCT CARDS
